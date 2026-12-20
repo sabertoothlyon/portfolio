@@ -63,6 +63,7 @@
   .project, .project h3, .project p { cursor: pointer; }
   .open-btn { display: inline-block; margin-top: 0.5rem; padding: 0.5rem 0.9rem; border: 1px solid #111; color: #111; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
   .open-btn:hover, .open-btn:focus-visible { background: #111; color: #fff; outline: none; }
+  .image-carousel.contain .carousel-images img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
   nav details { margin: 0.3rem 0; }
   nav summary { cursor: pointer; font-weight: 500; font-size: 0.95rem; color: #333; }
   nav details ul { margin: 0.3rem 0 0.5rem 0.9rem; }
@@ -144,6 +145,7 @@
     <h2>Design & Branding</h2>
     <ul>
       <li><a href="index.html#nynelives">NYNLIVES Logo</a></li>
+      <li><a href="index.html#trifold">Jurassic Adventure Tri-fold</a></li>
     </ul>
     <h2>Interactive Projects</h2>
     <ul id="web-nav"></ul>
@@ -219,6 +221,7 @@
         <p>Give international guests a brochure they can read in their own language.</p>
         <h4>What I built</h4>
         <p>A two-page tri-fold with folded panels and a map, designed in English first and set up for Japanese, Mandarin, Korean, Hawaiian, and Icelandic versions.</p>
+        <a class="go" href="#trifold">See the brochure and map ↓</a>
       </article>
       <article class="case" id="case-bygp">
         <span class="kind">Game design • Interactive</span>
@@ -421,6 +424,23 @@
           <p>Logo and branding package for a modern metalcore band. Tools: Illustrator, Photoshop.</p>
         </div>
       </div>
+      <div id="trifold" class="project" data-title="Jurassic Adventure Tour Tri-fold">
+        <div class="image-carousel contain">
+          <div class="carousel-images">
+            <img src="images/trifold.jpg" alt="Jurassic Adventure Tour tri-fold, outside panels with cover">
+            <img src="images/trifold-2.jpg" alt="Jurassic Adventure Tour tri-fold, inside panels with film site stops">
+            <img src="images/trifold-3.jpg" alt="Illustrated route map of the Jurassic Adventure Tour">
+          </div>
+          <button class="carousel-prev">❮</button>
+          <button class="carousel-next">❯</button>
+          <div class="carousel-dots"></div>
+        </div>
+        <h3>Jurassic Adventure Tour Tri-fold</h3>
+        <p>Click to learn more...</p>
+        <div class="project-details" style="display:none;">
+          <p>A tri-fold brochure and illustrated route map for the Jurassic Adventure Tour at Kualoa Ranch. It has a cover, seven numbered stops with film-site panels for Jurassic Park, Jurassic World, and Fallen Kingdom, and a QR code to book. Designed in English and set up for Japanese, Mandarin, Korean, Hawaiian, and Icelandic versions.</p>
+        </div>
+      </div>
     </section>
 
     <div id="web-projects"></div>
@@ -598,7 +618,7 @@
           imgs.className = 'carousel-images';
           const img = document.createElement('img');
           img.alt = name + ' - screenshot';
-          const sources = ['images/projects/' + slug + '.jpg', 'images/' + slug + '.jpg'];
+          const sources = ['images/' + slug + '.jpg?v=2'];
           let tries = 0;
           img.src = sources[0];
           img.onerror = () => {
@@ -611,11 +631,11 @@
           };
           imgs.appendChild(img);
           const prev = document.createElement('button');
-          prev.className = 'carousel-prev'; prev.textContent = '❮'; prev.style.display = 'none';
+          prev.className = 'carousel-prev'; prev.textContent = '❮';
           const next = document.createElement('button');
-          next.className = 'carousel-next'; next.textContent = '❯'; next.style.display = 'none';
+          next.className = 'carousel-next'; next.textContent = '❯';
           const dots = document.createElement('div');
-          dots.className = 'carousel-dots'; dots.style.display = 'none';
+          dots.className = 'carousel-dots';
           car.append(imgs, prev, next, dots);
 
           const h3 = document.createElement('h3');
