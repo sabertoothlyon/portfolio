@@ -41,6 +41,23 @@
   .web-project .open { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 500; }
   .web-project.feature { border-left: 4px solid #111; background-color: #f4f4f4; }
 
+  /* Intro and case studies */
+  .intro { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 0; text-align: center; }
+  .intro p { font-weight: 300; line-height: 1.65; font-size: 1.05rem; }
+  .intro .links { margin-top: 1rem; display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+  .intro .links a { border: 1px solid #111; padding: 0.45rem 0.9rem; text-decoration: none; color: #111; font-size: 0.9rem; font-weight: 500; }
+  .intro .links a:hover, .intro .links a:focus-visible { background: #111; color: #fff; outline: none; }
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 1.25rem 2rem 0.5rem; }
+  .case { border: 1px solid #eee; background: #f9f9f9; padding: 1.25rem; scroll-margin-top: 1rem; display: flex; flex-direction: column; }
+  .case.wide { grid-column: 1 / -1; border-left: 4px solid #111; background: #f4f4f4; }
+  .case .kind { font-size: 0.8rem; font-weight: 500; color: #666; }
+  .case h3 { font-size: 1.15rem; font-weight: 700; margin: 0.2rem 0 0.5rem; }
+  .case h4 { font-size: 0.85rem; font-weight: 700; margin: 0.8rem 0 0.2rem; }
+  .case p { font-weight: 300; font-size: 0.92rem; line-height: 1.6; }
+  .case .go { margin-top: auto; padding-top: 1rem; font-size: 0.9rem; font-weight: 500; color: #111; }
+  .case-note { padding: 0.75rem 2rem 0; font-size: 0.82rem; font-weight: 300; color: #666; }
+  .web-project .thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 0.8rem; border: 1px solid #eee; }
+  @media (max-width: 768px) { .intro, .case-grid, .case-note { padding-left: 1rem; padding-right: 1rem; } }
   .mobile-menu-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 1001; width: 30px; height: 30px; cursor: pointer; padding: 10px; background: rgba(244, 244, 244, 0.9); border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
   .hamburger { position: relative; display: block; width: 100%; height: 2px; background: #111; transition: all 0.3s; }
   .hamburger:before, .hamburger:after { content: ''; position: absolute; width: 100%; height: 2px; background: #111; transition: all 0.3s; }
@@ -85,6 +102,15 @@
   <nav>
     <img src="images/logo_3.0.png" alt="smilodon_skull">
     <h2><strong><a href="index.html">Home</a></strong></h2>
+    <h2>Case Studies</h2>
+    <ul>
+      <li><a href="index.html#case-pilina">Pilina Walk</a></li>
+      <li><a href="index.html#case-sop">SOP Library</a></li>
+      <li><a href="index.html#case-kpi">Staffing & KPI Framework</a></li>
+      <li><a href="index.html#case-coaching">Guide Coaching Tool</a></li>
+      <li><a href="index.html#case-trifold">Multilingual Tri-fold</a></li>
+      <li><a href="index.html#case-bygp">Backyard Grand Prix</a></li>
+    </ul>
     <h2>Picture Books & Narrative Illustration</h2>
     <ul>
       <li><a href="index.html#thefirefly">The Firefly</a></li>
@@ -125,8 +151,74 @@
   <main>
     <header>
       <h1>Andrew Lyon</h1>
-      <p>Visual Designer • Illustrator • Creative Thinker</p>
+      <p>Operations Leader • Illustrator • Interactive Builder</p>
     </header>
+
+    <div class="intro">
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects. This page shows how those pieces fit together.</p>
+      <div class="links">
+        <a href="#cases">Case studies</a>
+        <a href="resume.html">Resume</a>
+        <a href="cv.html">CV</a>
+        <a href="mailto:alyondesigner@gmail.com">Email me</a>
+      </div>
+    </div>
+
+        <div class="section-title" id="cases">
+      <h2>Case Studies</h2>
+      <p>Projects where design, operations, and guest experience meet.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case wide" id="case-pilina">
+        <span class="kind">Guest experience • Cultural storytelling • Interactive</span>
+        <h3>Pilina Walk</h3>
+        <h4>The idea</h4>
+        <p>A free, self-guided walking tour on the lawn beside the parking area at Kualoa Ranch. Displays about every 100 feet explore pilina, the relationships that connect the Polynesian islands through voyaging, language, food, and shared practices. Chelsee helped push the walking tour idea forward.</p>
+        <h4>What I built</h4>
+        <p>A full-loop route that goes out one side of the space and returns on the other, ending where it begins, with more than ten stops. It combines dedicated island stops with themed stops: Pilina, Moana nui, ʻŌlelo, Mahiʻai, Imu, Hula and ʻōteʻa, Kapa, and Hoʻokupu. I also built an interactive concept map so people can see the walk before anything is installed.</p>
+        <a class="go" href="https://sabertoothlyon.github.io/pilinawalk/" target="_blank" rel="noopener">Open the interactive walk ↗</a>
+      </article>
+      <article class="case" id="case-sop">
+        <span class="kind">Operations • Documentation</span>
+        <h3>Tours SOP Library</h3>
+        <h4>The goal</h4>
+        <p>One consistent format for every Tours Department procedure, so guides and leads know what to expect and where to find it.</p>
+        <h4>What I built</h4>
+        <p>A standard document template applied across the library, with QR code access so a procedure can be pulled up where the work happens.</p>
+      </article>
+      <article class="case" id="case-kpi">
+        <span class="kind">Operations • Planning • Reporting</span>
+        <h3>Staffing &amp; KPI Framework</h3>
+        <h4>The goal</h4>
+        <p>Plan staffing and scheduling in one place, and answer leadership's KPI questions with the same numbers each time.</p>
+        <h4>What I built</h4>
+        <p>An Excel-based staffing, scheduling, and KPI model, plus a KPI workbook built in response to leadership's December request and set up for monthly and quarterly reporting through 2027.</p>
+      </article>
+      <article class="case" id="case-coaching">
+        <span class="kind">People • Coaching</span>
+        <h3>Guide Performance Matrix</h3>
+        <h4>The goal</h4>
+        <p>Make coaching conversations consistent, specific, and focused on development rather than personalities.</p>
+        <h4>What I built</h4>
+        <p>A culture and skill matrix (a nine-box style tool) paired with a standard way to document performance feedback, so each guide hears the same kind of clear, fair conversation.</p>
+      </article>
+      <article class="case" id="case-trifold">
+        <span class="kind">Print design • Guest communication</span>
+        <h3>Jurassic Adventure Tour Tri-fold</h3>
+        <h4>The goal</h4>
+        <p>Give international guests a brochure they can read in their own language.</p>
+        <h4>What I built</h4>
+        <p>A two-page tri-fold with folded panels and a map, designed in English first and set up for Japanese, Mandarin, Korean, Hawaiian, and Icelandic versions.</p>
+      </article>
+      <article class="case" id="case-bygp">
+        <span class="kind">Game design • Interactive</span>
+        <h3>Backyard Grand Prix</h3>
+        <h4>The idea</h4>
+        <p>A kart racing game for up to four players that runs from a single web page, designed so phones can double as controllers.</p>
+        <a class="go" href="https://sabertoothlyon.github.io/bygp/" target="_blank" rel="noopener">Play it ↗</a>
+      </article>
+    </div>
+    <p class="case-note">Operations pieces are described at a high level. Internal data and documents aren't shown.</p>
 
     <div class="section-title" id="illustration">
       <h2>Illustration & Design</h2>
@@ -324,7 +416,7 @@
     <div id="web-projects"></div>
 
     <footer>
-      <p>&copy; 2025 Andrew Lyon. All rights reserved.</p>
+      <p>&copy; 2026 Andrew Lyon. All rights reserved.</p>
     </footer>
   </main>
 
@@ -436,7 +528,7 @@
           ["jumanji","Jumanji","A board game that comes to life."],
           ["choreheist","Chore Heist","A household chore game with a heist twist."],
           ["parkbreach","Park Breach","A park containment breakout game."],
-          ["bygp","BYGP","A small browser game."],
+          ["bygp","Backyard Grand Prix","A kart racing game for up to four players, designed so phones can double as controllers.",true],
           ["aquarium","Aquarium","A tank to watch and tend."]
         ]},
         { id: "tools", name: "Tools & Curiosities", blurb: "Small calculators, oracles, and experiments.", items: [
@@ -486,7 +578,11 @@
           const o = document.createElement('span');
           o.className = 'open';
           o.textContent = 'Open project ↗';
-          a.append(h3, d, o);
+          const img = document.createElement('img');
+          img.className = 'thumb'; img.alt = ''; img.loading = 'lazy';
+          img.src = 'images/projects/' + slug + '.jpg';
+          img.onerror = () => img.remove();
+          a.append(img, h3, d, o);
           grid.appendChild(a);
         }
         host.append(title, grid);
