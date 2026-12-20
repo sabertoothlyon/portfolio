@@ -58,6 +58,11 @@
   .case-note { padding: 0.75rem 2rem 0; font-size: 0.82rem; font-weight: 300; color: #666; }
   .web-project .thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 0.8rem; border: 1px solid #eee; }
   @media (max-width: 768px) { .intro, .case-grid, .case-note { padding-left: 1rem; padding-right: 1rem; } }
+  .project.feature { border-left: 4px solid #111; background-color: #f4f4f4; }
+  .project .ph { width: 100%; aspect-ratio: 16 / 10; background: #e9ecef; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-weight: 500; color: #555; }
+  .project, .project h3, .project p { cursor: pointer; }
+  .open-btn { display: inline-block; margin-top: 0.5rem; padding: 0.5rem 0.9rem; border: 1px solid #111; color: #111; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
+  .open-btn:hover, .open-btn:focus-visible { background: #111; color: #fff; outline: none; }
   nav details { margin: 0.3rem 0; }
   nav summary { cursor: pointer; font-weight: 500; font-size: 0.95rem; color: #333; }
   nav details ul { margin: 0.3rem 0 0.5rem 0.9rem; }
@@ -487,7 +492,7 @@
 
       function closeModal() { modal.style.display = 'none'; }
 
-      projects.forEach(project => {
+      function bindProject(project) {
         project.addEventListener('click', () => {
           const projectCarousel = project.querySelector('.image-carousel').cloneNode(true);
           const projectTitle = project.querySelector('h3').textContent;
@@ -505,10 +510,20 @@
           const descElement = document.createElement('p');
           descElement.textContent = projectDesc;
           modalContent.appendChild(descElement);
+          if (project.dataset.url) {
+            const link = document.createElement('a');
+            link.className = 'open-btn';
+            link.href = project.dataset.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'Open project ↗';
+            modalContent.appendChild(link);
+          }
           initCarousel(projectCarousel);
           modal.style.display = 'flex';
         });
-      });
+      }
+      projects.forEach(bindProject);
 
       window.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
@@ -569,27 +584,54 @@
         title.append(h2, p);
 
         const grid = document.createElement('section');
-        grid.className = 'gallery web';
+        grid.className = 'gallery';
         for (const [slug, name, desc, feature] of g.items) {
-          const a = document.createElement('a');
-          a.className = 'web-project' + (feature ? ' feature' : '');
-          a.id = slug;
-          a.href = base + slug + '/';
-          a.target = '_blank';
-          a.rel = 'noopener';
+          const card = document.createElement('div');
+          card.className = 'project' + (feature ? ' feature' : '');
+          card.id = slug;
+          card.dataset.title = name;
+          card.dataset.url = base + slug + '/';
+
+          const car = document.createElement('div');
+          car.className = 'image-carousel';
+          const imgs = document.createElement('div');
+          imgs.className = 'carousel-images';
+          const img = document.createElement('img');
+          img.alt = name + ' - screenshot';
+          const sources = ['images/projects/' + slug + '.jpg', 'images/' + slug + '.jpg'];
+          let tries = 0;
+          img.src = sources[0];
+          img.onerror = () => {
+            tries++;
+            if (tries < sources.length) { img.src = sources[tries]; return; }
+            const ph = document.createElement('div');
+            ph.className = 'ph';
+            ph.textContent = name;
+            img.replaceWith(ph);
+          };
+          imgs.appendChild(img);
+          const prev = document.createElement('button');
+          prev.className = 'carousel-prev'; prev.textContent = '❮'; prev.style.display = 'none';
+          const next = document.createElement('button');
+          next.className = 'carousel-next'; next.textContent = '❯'; next.style.display = 'none';
+          const dots = document.createElement('div');
+          dots.className = 'carousel-dots'; dots.style.display = 'none';
+          car.append(imgs, prev, next, dots);
+
           const h3 = document.createElement('h3');
           h3.textContent = name;
-          const d = document.createElement('p');
-          d.textContent = desc;
-          const o = document.createElement('span');
-          o.className = 'open';
-          o.textContent = 'Open project ↗';
-          const img = document.createElement('img');
-          img.className = 'thumb'; img.alt = ''; img.loading = 'lazy';
-          img.src = 'images/projects/' + slug + '.jpg';
-          img.onerror = () => img.remove();
-          a.append(img, h3, d, o);
-          grid.appendChild(a);
+          const more = document.createElement('p');
+          more.textContent = 'Click to learn more...';
+          const details = document.createElement('div');
+          details.className = 'project-details';
+          details.style.display = 'none';
+          const dp = document.createElement('p');
+          dp.textContent = desc;
+          details.appendChild(dp);
+
+          card.append(car, h3, more, details);
+          grid.appendChild(card);
+          bindProject(card);
         }
         host.append(title, grid);
 
