@@ -58,6 +58,11 @@
   .case-note { padding: 0.75rem 2rem 0; font-size: 0.82rem; font-weight: 300; color: #666; }
   .web-project .thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 0.8rem; border: 1px solid #eee; }
   @media (max-width: 768px) { .intro, .case-grid, .case-note { padding-left: 1rem; padding-right: 1rem; } }
+  nav details { margin: 0.3rem 0; }
+  nav summary { cursor: pointer; font-weight: 500; font-size: 0.95rem; color: #333; }
+  nav details ul { margin: 0.3rem 0 0.5rem 0.9rem; }
+  nav details li { margin: 0.2rem 0; }
+  nav details a { font-size: 0.88rem; }
   .mobile-menu-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 1001; width: 30px; height: 30px; cursor: pointer; padding: 10px; background: rgba(244, 244, 244, 0.9); border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
   .hamburger { position: relative; display: block; width: 100%; height: 2px; background: #111; transition: all 0.3s; }
   .hamburger:before, .hamburger:after { content: ''; position: absolute; width: 100%; height: 2px; background: #111; transition: all 0.3s; }
@@ -568,6 +573,7 @@
         for (const [slug, name, desc, feature] of g.items) {
           const a = document.createElement('a');
           a.className = 'web-project' + (feature ? ' feature' : '');
+          a.id = slug;
           a.href = base + slug + '/';
           a.target = '_blank';
           a.rel = 'noopener';
@@ -588,10 +594,21 @@
         host.append(title, grid);
 
         const li = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = 'index.html#' + g.id;
-        link.textContent = g.name;
-        li.appendChild(link);
+        const det = document.createElement('details');
+        const sum = document.createElement('summary');
+        sum.textContent = g.name + ' (' + g.items.length + ')';
+        const inner = document.createElement('ul');
+        for (const [slug, name] of g.items) {
+          const il = document.createElement('li');
+          const ia = document.createElement('a');
+          ia.href = 'index.html#' + slug;
+          ia.textContent = name;
+          il.appendChild(ia);
+          inner.appendChild(il);
+          if (location.hash === '#' + slug) det.open = true;
+        }
+        det.append(sum, inner);
+        li.appendChild(det);
         navList.appendChild(li);
       }
       if (location.hash) {
