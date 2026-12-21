@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrew Lyon – Portfolio</title>
+  <title>Andrew Lyon | Operations, Illustration & Interactive Design</title>
+  <meta name="description" content="The portfolio of Andrew Lyon: operations and guest-experience projects, illustration, print design, and interactive web projects." />
+  <meta name="theme-color" content="#f4f4f4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Andrew Lyon | Portfolio" />
+  <meta property="og:description" content="Operations, guest experience, illustration, and interactive projects by Andrew Lyon." />
+  <meta name="twitter:card" content="summary" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -60,7 +66,16 @@
   @media (max-width: 768px) { .intro, .case-grid, .case-note { padding-left: 1rem; padding-right: 1rem; } }
   .project.feature { border-left: 4px solid #111; background-color: #f4f4f4; }
   .project .ph { width: 100%; aspect-ratio: 16 / 10; background: #e9ecef; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-weight: 500; color: #555; }
-  .project, .project h3, .project p { cursor: pointer; }
+  .project { cursor: pointer; }
+  .project:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  .project h3, .project p { cursor: inherit; }
+  .carousel-prev:focus-visible, .carousel-next:focus-visible, .dot:focus-visible, .close-btn:focus-visible, .mobile-menu-toggle:focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
+  .carousel-images img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .modal { padding: 1rem; overflow-y: auto; }
+  .modal-content { max-height: calc(100vh - 2rem); overflow-y: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
   .open-btn { display: inline-block; margin-top: 0.5rem; padding: 0.5rem 0.9rem; border: 1px solid #111; color: #111; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
   .open-btn:hover, .open-btn:focus-visible { background: #111; color: #fff; outline: none; }
   .image-carousel.contain .carousel-images img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
@@ -100,18 +115,18 @@
   .carousel-prev { left: 10px; }
   .carousel-next { right: 10px; }
   .carousel-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
-  .dot { width: 8px; height: 8px; background: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; }
+  .dot { width: 8px; height: 8px; padding: 0; border: 0; background: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; }
   .dot.active { background: white; }
   .modal-content .image-carousel { max-width: 100%; margin-bottom: 1rem; }
 </style>
 </head>
 <body>
-  <div class="mobile-menu-toggle">
-    <span class="hamburger"></span>
-  </div>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">
+    <span class="hamburger" aria-hidden="true"></span>
+  </button>
 
-  <nav>
-    <img src="images/logo_3.0.png" alt="smilodon_skull">
+  <nav id="site-navigation" aria-label="Main navigation">
+    <img src="images/logo_3.0.png" alt="Andrew Lyon portfolio logo">
     <h2><strong><a href="index.html">Home</a></strong></h2>
     <h2>Case Studies</h2>
     <ul>
@@ -178,6 +193,9 @@
         <a href="mailto:alyondesigner@gmail.com">Email me</a>
       </div>
     </div>
+    <div class="intro" style="padding-top:1rem;">
+      <p><strong>Areas of work:</strong> Operations and process development · Guest experience · Technical and narrative illustration · Graphic and print design · Interactive web development · Training and documentation.</p>
+    </div>
 
         <div class="section-title" id="cases">
       <h2>Case Studies</h2>
@@ -191,7 +209,7 @@
         <p>A free, self-guided walking tour on the lawn beside the parking area at Kualoa Ranch. Displays about every 100 feet explore pilina, the relationships that connect the Polynesian islands through voyaging, language, food, and shared practices. Chelsee helped push the walking tour idea forward.</p>
         <h4>What I built</h4>
         <p>A full-loop route that goes out one side of the space and returns on the other, ending where it begins, with more than ten stops. It combines dedicated island stops with themed stops: Pilina, Moana nui, ʻŌlelo, Mahiʻai, Imu, Hula and ʻōteʻa, Kapa, and Hoʻokupu. I also built an interactive concept map so people can see the walk before anything is installed.</p>
-        <a class="go" href="https://sabertoothlyon.github.io/pilinawalk/" target="_blank" rel="noopener">Open the interactive walk ↗</a>
+        <a class="go" href="https://sabertoothlyon.github.io/pilinawalk/" target="_blank" rel="noopener noreferrer">Open the interactive walk ↗</a>
       </article>
       <article class="case" id="case-sop">
         <span class="kind">Operations • Documentation</span>
@@ -231,7 +249,7 @@
         <h3>Backyard Grand Prix</h3>
         <h4>The idea</h4>
         <p>A kart racing game for up to four players that runs from a single web page, designed so phones can double as controllers.</p>
-        <a class="go" href="https://sabertoothlyon.github.io/bygp/" target="_blank" rel="noopener">Play it ↗</a>
+        <a class="go" href="https://sabertoothlyon.github.io/bygp/" target="_blank" rel="noopener noreferrer">Play it ↗</a>
       </article>
     </div>
     <p class="case-note">Operations pieces are described at a high level. Internal data and documents aren't shown.</p>
@@ -457,7 +475,7 @@
         <h3>Forms</h3>
         <p>Click to learn more...</p>
         <div class="project-details" style="display:none;">
-          <p>Form design project. Tools and additional project details can be added here.</p>
+          <p>A selection of form-design work. Project context and the specific design decisions can be added as the work is documented.</p>
         </div>
       </div>
       <div id="truck-blueprint" class="project" data-title="Truck Blueprint">
@@ -473,7 +491,7 @@
         <h3>Truck Blueprint</h3>
         <p>Click to learn more...</p>
         <div class="project-details" style="display:none;">
-          <p>Technical illustration and vehicle blueprint project. Tools and additional project details can be added here.</p>
+          <p>Technical vehicle illustration and blueprint work, presented across two views.</p>
         </div>
       </div>
       <div id="waterfowl" class="project" data-title="Waterfowl">
@@ -489,7 +507,7 @@
         <h3>Waterfowl</h3>
         <p>Click to learn more...</p>
         <div class="project-details" style="display:none;">
-          <p>Waterfowl illustration project. Tools and additional project details can be added here.</p>
+          <p>A waterfowl illustration project, shown through two views of the finished work.</p>
         </div>
       </div>
     </section>
@@ -501,9 +519,9 @@
     </footer>
   </main>
 
-  <div class="modal" id="projectModal">
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
     <div class="modal-content">
-      <button class="close-btn" onclick="closeModal()">×</button>
+      <button class="close-btn" type="button" aria-label="Close project details" onclick="closeModal()">×</button>
       <img id="modalImage" src="" alt="Project Image">
       <h3 id="modalTitle"></h3>
       <p id="modalDescription"></p>
@@ -514,11 +532,16 @@
     document.addEventListener('DOMContentLoaded', function() {
       const menuToggle = document.querySelector('.mobile-menu-toggle');
       const body = document.body;
-      menuToggle.addEventListener('click', function() { body.classList.toggle('mobile-menu-open'); });
+      const nav = document.querySelector('nav');
+      menuToggle.addEventListener('click', function() {
+        const isOpen = body.classList.toggle('mobile-menu-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      });
 
       // Close menu when clicking on links (nav links are added below, so use delegation)
-      document.querySelector('nav').addEventListener('click', function(e) {
-        if (e.target.closest('a') && window.innerWidth <= 768) body.classList.remove('mobile-menu-open');
+      nav.addEventListener('click', function(e) {
+        if (e.target.closest('a') && window.innerWidth <= 768) { body.classList.remove('mobile-menu-open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Open navigation'); }
       });
 
       document.addEventListener('click', function(event) {
@@ -526,6 +549,8 @@
         const isClickOnToggle = event.target.closest('.mobile-menu-toggle');
         if (!isClickInsideNav && !isClickOnToggle && body.classList.contains('mobile-menu-open')) {
           body.classList.remove('mobile-menu-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation');
         }
       });
 
@@ -537,11 +562,15 @@
         const imgCount = images.children.length;
         let currentIndex = 0;
         dotsContainer.innerHTML = '';
+        dotsContainer.setAttribute('aria-label', 'Choose project image');
         for (let i = 0; i < imgCount; i++) {
-          const dot = document.createElement('div');
+          const dot = document.createElement('button');
+          dot.type = 'button';
           dot.classList.add('dot');
+          dot.setAttribute('aria-label', `Show image ${i + 1} of ${imgCount}`);
+          dot.setAttribute('aria-pressed', String(i === 0));
           if (i === 0) dot.classList.add('active');
-          dot.addEventListener('click', () => goToSlide(i));
+          dot.addEventListener('click', event => { event.stopPropagation(); goToSlide(i); });
           dotsContainer.appendChild(dot);
         }
         function goToSlide(index) { currentIndex = index; updateCarousel(); }
@@ -549,28 +578,43 @@
         function prevSlide() { currentIndex = (currentIndex - 1 + imgCount) % imgCount; updateCarousel(); }
         function updateCarousel() {
           images.style.transform = `translateX(-${currentIndex * 100}%)`;
-          dotsContainer.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+          dotsContainer.querySelectorAll('.dot').forEach((dot, i) => { dot.classList.toggle('active', i === currentIndex); dot.setAttribute('aria-pressed', String(i === currentIndex)); });
         }
-        prevBtn.addEventListener('click', prevSlide);
-        nextBtn.addEventListener('click', nextSlide);
+        [prevBtn, nextBtn].forEach((btn, index) => {
+          btn.type = 'button';
+          btn.setAttribute('aria-label', index === 0 ? 'Previous image' : 'Next image');
+          btn.addEventListener('click', event => { event.stopPropagation(); index === 0 ? prevSlide() : nextSlide(); });
+        });
       }
 
       document.querySelectorAll('.image-carousel').forEach(initCarousel);
+      document.querySelectorAll('img').forEach((img, index) => {
+        img.decoding = 'async';
+        if (index > 1) img.loading = 'lazy';
+      });
 
       const projects = document.querySelectorAll('.project');
       const modal = document.getElementById('projectModal');
       const modalContent = document.querySelector('.modal-content');
 
-      function closeModal() { modal.style.display = 'none'; }
+      let lastFocusedProject = null;
+      function closeModal() {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastFocusedProject) lastFocusedProject.focus();
+      }
+      window.closeModal = closeModal;
 
-      function bindProject(project) {
-        project.addEventListener('click', () => {
+      function openProject(project) {
+          lastFocusedProject = project;
           const projectCarousel = project.querySelector('.image-carousel').cloneNode(true);
           const projectTitle = project.querySelector('h3').textContent;
           const projectDesc = project.querySelector('.project-details').textContent;
           modalContent.innerHTML = '';
           const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
           closeBtn.classList.add('close-btn');
+          closeBtn.setAttribute('aria-label', 'Close project details');
           closeBtn.textContent = '×';
           closeBtn.onclick = closeModal;
           modalContent.appendChild(closeBtn);
@@ -592,10 +636,29 @@
           }
           initCarousel(projectCarousel);
           modal.style.display = 'flex';
+          modal.setAttribute('aria-hidden', 'false');
+          closeBtn.focus();
+      }
+
+      function bindProject(project) {
+        project.setAttribute('tabindex', '0');
+        project.setAttribute('role', 'button');
+        project.setAttribute('aria-haspopup', 'dialog');
+        project.addEventListener('click', event => {
+          if (event.target.closest('a, button')) return;
+          openProject(project);
+        });
+        project.addEventListener('keydown', event => {
+          if ((event.key === 'Enter' || event.key === ' ') && event.target === project) {
+            event.preventDefault(); openProject(project);
+          }
         });
       }
       projects.forEach(bindProject);
 
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.style.display === 'flex') closeModal();
+      });
       window.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
       // ---------- Interactive projects ----------
@@ -668,7 +731,9 @@
           const imgs = document.createElement('div');
           imgs.className = 'carousel-images';
           const img = document.createElement('img');
-          img.alt = name + ' - screenshot';
+          img.alt = name + ' project preview';
+          img.loading = 'lazy';
+          img.decoding = 'async';
           const sources = ['images/' + slug + '.jpg?v=2'];
           let tries = 0;
           img.src = sources[0];
