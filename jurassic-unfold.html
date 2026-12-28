@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jurassic Adventure Tour Brochure: Unfold | Andrew Lyon</title>
+<meta name="description" content="Step through the Jurassic Adventure Tour brochure the way a guest unfolds it: cover, gate spread, inside scenes, and the full map.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffffff;--ink:#111;--muted:#555;--stage:#f4f4f4;--btn:#111;--btnink:#fff;--line:#ddd;--accent:#111;box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif;display:flex;flex-direction:column}
+header{padding:14px 20px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:700 14px/1.2 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.step{font:500 13px 'Montserrat',sans-serif;color:var(--muted)}
+#stage{flex:1;min-height:0;margin:0 14px;background:var(--stage);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:2200px;cursor:pointer}
+.sheet{display:flex;transform-style:preserve-3d}
+.panel{background-size:100% 100%;background-repeat:no-repeat;position:relative;transform-origin:left center;box-shadow:0 6px 22px rgba(0,0,0,.28);backface-visibility:hidden;opacity:0;animation:unfold .9s cubic-bezier(.2,.7,.2,1) forwards}
+.panel.first{transform-origin:center;animation:appear .6s ease forwards}
+.panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%);opacity:0;animation:crease .9s ease forwards;animation-delay:inherit;pointer-events:none}
+.panel.first:after{display:none}
+@keyframes unfold{from{transform:rotateY(-110deg);opacity:0}30%{opacity:1}to{transform:rotateY(0);opacity:1}}
+@keyframes appear{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes crease{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.panel,.panel.first{animation:none;opacity:1}.panel:after{display:none}}
+footer{padding:10px 20px 16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+#cap{font-weight:300;font-size:15px;line-height:1.4;text-align:center;max-width:720px;min-height:42px;margin:0}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+button{font:500 13px 'Montserrat',sans-serif;letter-spacing:.04em;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--ink)}
+</style></head><body>
+<header><h1>Jurassic Adventure Tour · Brochure unfold</h1><span class="step" id="lbl"></span><a id="back" href="../index.html#trifold" style="font:500 13px Montserrat,sans-serif;color:#111">← Back to portfolio</a></header>
+<div id="stage" title="Click to go to the next step"></div>
+<footer><p id="cap"></p>
+<div class="ctl"><button class="ghost" id="prev">← Back</button><div class="dots" id="dots"></div><button id="next">Next →</button><button class="ghost" id="replay">Replay</button></div></footer>
+<script>
+const IMG={p1:'img/p1.jpg',p2:'img/p2.jpg',p3:'img/p3.jpg',p4:'img/p4.jpg',b0:'img/b0.jpg',b1:'img/b1.jpg',b2:'img/b2.jpg',b3:'img/b3.jpg',map:'img/map.jpg'};
+if(window.self!==window.top){document.querySelector('header').style.display='none'}
+const PW=2.75,PH=6.25;
+const STEPS=[
+ {t:'1 · Cover',c:'Start with the cover: top row, second from the right.',w:PW,h:PH,p:['p3']},
+ {t:'2 · The gate spread',c:'Top right and top left together, read right to left. The gate photo runs across the seam.',w:PW*2,h:PH,p:['p4','p1']},
+ {t:'3 · Inside, turned 180°',c:'The bottom row flipped upside down: scenes 1–2, scenes 3–4, scenes 5–6, then the closing panel.',w:PW*4,h:PH,p:['b3','b2','b1','b0']},
+ {t:'4 · The map',c:'Turn the sheet over: the full map on the back.',w:11,h:12.5,p:['map'],full:true},
+ {t:'5 · The intro panel',c:'Last, the top row’s second panel from the left: the welcome text and logo.',w:PW,h:PH,p:['p2']}
+];
+let i=0;const st=document.getElementById('stage'),cap=document.getElementById('cap'),lbl=document.getElementById('lbl'),dots=document.getElementById('dots');
+STEPS.forEach(()=>dots.appendChild(document.createElement('i')));
+function render(){
+  const s=STEPS[i];st.innerHTML='';
+  const k=Math.min((st.clientWidth-28)/s.w,(st.clientHeight-28)/s.h);
+  const sheet=document.createElement('div');sheet.className='sheet';
+  const pw=s.full?s.w*k:PW*k,ph=s.full?s.h*k:PH*k;
+  s.p.forEach((id,n)=>{const d=document.createElement('div');d.className='panel'+(n===0?' first':'');
+    d.style.width=pw+'px';d.style.height=ph+'px';d.style.backgroundImage='url('+IMG[id]+')';
+    d.style.animationDelay=(n===0?0.05:0.35+(n-1)*0.55)+'s';sheet.appendChild(d)});
+  st.appendChild(sheet);cap.textContent=s.c;lbl.textContent=s.t;
+  [...dots.children].forEach((e,n)=>e.className=n===i?'on':'');
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===STEPS.length-1;
+}
+function go(n){i=Math.max(0,Math.min(STEPS.length-1,n));render()}
+document.getElementById('next').onclick=e=>{e.stopPropagation();go(i+1)};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();go(i-1)};
+document.getElementById('replay').onclick=e=>{e.stopPropagation();render()};
+st.onclick=()=>go(i<STEPS.length-1?i+1:0);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1)}else if(e.key==='ArrowLeft')go(i-1);else if(e.key==='r')render()});
+addEventListener('resize',render);render();
+</script></body></html>
