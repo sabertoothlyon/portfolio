@@ -31,12 +31,12 @@ button:disabled{opacity:.35;cursor:default}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
 .dots i.on{background:var(--ink)}
 </style></head><body>
-<header><h1>Jurassic Adventure Tour · Brochure unfold</h1><span class="step" id="lbl"></span><a id="back" href="../index.html#trifold" style="font:500 13px Montserrat,sans-serif;color:#111">← Back to portfolio</a></header>
+<header><h1>Jurassic Adventure Tour · Brochure unfold</h1><span class="step" id="lbl"></span><a id="back" href="index.html#trifold" style="font:500 13px Montserrat,sans-serif;color:#111">← Back to portfolio</a></header>
 <div id="stage" title="Click to go to the next step"></div>
 <footer><p id="cap"></p>
 <div class="ctl"><button class="ghost" id="prev">← Back</button><div class="dots" id="dots"></div><button id="next">Next →</button><button class="ghost" id="replay">Replay</button></div></footer>
 <script>
-const IMG={p1:'img/p1.jpg',p2:'img/p2.jpg',p3:'img/p3.jpg',p4:'img/p4.jpg',b0:'img/b0.jpg',b1:'img/b1.jpg',b2:'img/b2.jpg',b3:'img/b3.jpg',map:'img/map.jpg'};
+const IMG={p1:'images/p1.jpg',p2:'images/p2.jpg',p3:'images/p3.jpg',p4:'images/p4.jpg',b0:'images/b0.jpg',b1:'images/b1.jpg',b2:'images/b2.jpg',b3:'images/b3.jpg',map:'images/map.jpg'};
 if(window.self!==window.top){document.querySelector('header').style.display='none'}
 const PW=2.75,PH=6.25;
 const STEPS=[
