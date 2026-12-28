@@ -18,6 +18,15 @@ h1{font:700 14px/1.2 'Montserrat',sans-serif;letter-spacing:.14em;text-transform
 .panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%);opacity:0;animation:crease .9s ease forwards;animation-delay:inherit;pointer-events:none}
 .panel.first:after{display:none}
 @keyframes unfold{from{transform:rotateY(-110deg);opacity:0}30%{opacity:1}to{transform:rotateY(0);opacity:1}}
+/* Step 2 gate fold: folds are the OUTER edges, cut edges meet in the middle.
+   Panels start angled toward the viewer with cut edges together at center,
+   then swing outward around their outer hinges until the spread lies flat. */
+.panel.gate-left{transform-origin:left center;animation:gate-left 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.panel.gate-right{transform-origin:right center;animation:gate-right 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.panel.gate-left:after,.panel.gate-right:after{display:block;animation:crease 1.1s ease forwards;animation-delay:inherit}
+.panel.gate-right:after{background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+@keyframes gate-left{from{transform:translateX(69%) rotateY(-72deg);opacity:0}25%{opacity:1}to{transform:translateX(0) rotateY(0);opacity:1}}
+@keyframes gate-right{from{transform:translateX(-69%) rotateY(72deg);opacity:0}25%{opacity:1}to{transform:translateX(0) rotateY(0);opacity:1}}
 @keyframes appear{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes crease{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.panel,.panel.first{animation:none;opacity:1}.panel:after{display:none}}
@@ -53,9 +62,11 @@ function render(){
   const k=Math.min((st.clientWidth-28)/s.w,(st.clientHeight-28)/s.h);
   const sheet=document.createElement('div');sheet.className='sheet';
   const pw=s.full?s.w*k:PW*k,ph=s.full?s.h*k:PH*k;
-  s.p.forEach((id,n)=>{const d=document.createElement('div');d.className='panel'+(n===0?' first':'');
+  s.p.forEach((id,n)=>{const d=document.createElement('div');
+    /* Step 2 is the gate fold: hinge both panels at their outer edges */
+    d.className='panel'+(i===1?(n===0?' gate-left':' gate-right'):(n===0?' first':''));
     d.style.width=pw+'px';d.style.height=ph+'px';d.style.backgroundImage='url('+IMG[id]+')';
-    d.style.animationDelay=(n===0?0.05:0.35+(n-1)*0.55)+'s';sheet.appendChild(d)});
+    d.style.animationDelay=(i===1||n===0?0.05:0.35+(n-1)*0.55)+'s';sheet.appendChild(d)});
   st.appendChild(sheet);cap.textContent=s.c;lbl.textContent=s.t;
   [...dots.children].forEach((e,n)=>e.className=n===i?'on':'');
   document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===STEPS.length-1;
