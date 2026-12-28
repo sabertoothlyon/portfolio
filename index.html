@@ -45,6 +45,8 @@
   .web-project h3 { font-weight: 500; font-size: 1rem; }
   .web-project p { font-weight: 300; font-size: 0.9rem; line-height: 1.5; color: #444; margin-top: 0.4rem; flex: 1; }
   .web-project .open { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 500; }
+  .project .open { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 500; }
+  .project .open a { color: #111; }
   .web-project.feature { border-left: 4px solid #111; background-color: #f4f4f4; }
 
   /* Intro and case studies */
@@ -184,7 +186,7 @@
     </header>
 
     <div class="intro">
-      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects. This page shows how those pieces fit together.</p>
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — 51 of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
       <div class="links">
         <a href="#cases">Operations &amp; Experience</a>
         <a href="Resume.html">Resume</a>
@@ -621,8 +623,18 @@
             link.href = project.dataset.url;
             link.target = '_blank';
             link.rel = 'noopener';
-            link.textContent = 'Open project ↗';
+            link.textContent = project.dataset.live ? 'Open project ↗' : 'Open on GitHub ↗';
             modalContent.appendChild(link);
+          }
+          if (project.dataset.repo && project.dataset.live) {
+            const repoLink = document.createElement('a');
+            repoLink.className = 'open-btn';
+            repoLink.href = project.dataset.repo;
+            repoLink.target = '_blank';
+            repoLink.rel = 'noopener';
+            repoLink.style.marginLeft = '0.5rem';
+            repoLink.textContent = 'GitHub repo ↗';
+            modalContent.appendChild(repoLink);
           }
           initCarousel(projectCarousel);
           modal.style.display = 'flex';
@@ -657,41 +669,64 @@
       const groups = [
         { id: "kualoa", name: "Kualoa & Hawaiʻi", blurb: "Guides, tools, and games built around Kualoa Ranch and Hawaiian culture.", items: [
           ["pilinawalk","Pilina Walk","A free, self-guided walk at Kualoa Ranch about pilina, the relationships that connect the Polynesian islands through voyaging, language, food, and shared practices.",true],
-          ["pilina","Pilina","The companion piece to the Pilina Walk."],
-          ["kualoa_field_guide","Kualoa Field Guide","A field guide to the ranch with links to film clips."],
-          ["valley_weather","Koʻolau Valley Weather","Live NOAA forecasts for Hakipuʻu, Kualoa, and Kaʻaʻawa valleys, with current conditions, humidity, wind, and a 6-period forecast."],
-          ["konane","Kōnane","A Hawaiian strategy game of jumping and capturing, playable in the browser."],
-          ["paddock11","Paddock 11","A Jurassic World themed containment terminal for tour iPads."]
+          ["kualoadrive","Kualoa Ranch Drive","A drivable 3D tour of Kualoa Ranch built on real map data, with auto-tour, sound, and top view."],
+          ["kualoa_field_guide","Kualoa Field Guide","An interactive field guide and map of Kualoa Ranch zones: Kaʻaʻawa, Kualoa, and Hakipuʻu."],
+          ["wallpaperkualoa","Kualoa Ranch Live Wallpaper","An interactive Kualoa Ranch field-guide system with 16 indexed locations across three zones."],
+          ["windward-oahu-flora","Windward Oʻahu Flora & Fauna","A low-poly 3D showcase of windward Oʻahu plants and animals; hover any species to inspect it."],
+          ["pilina","Pin to Oʻahu","Tap anywhere on the world map to place a pin and see its country and the way to Oʻahu."],
+          ["olelo","Word Trail","A language-learning trail for ʻōlelo Hawaiʻi and Icelandic, with units, streaks, and XP."],
+          ["konane","Kōnane","Hawaiian checkers in the browser: jump to capture, last player able to move wins."],
+          ["paddock11","Paddock 11","A Jurassic World asset-containment terminal for the Indominus rex paddock, built for tour iPads."],
+          ["HB_canopy","Canopy Planner","A planner for a retractable wave canopy: pole heights, wave panels, scale calibration, and Kualoa sun shadows.",false,"https://sabertoothlyon.github.io/HB_canopy/Canopy%20Planner.html"],
+          ["horseboard","Horse Board","A board for keeping track of the horses, with a companion spreadsheet template."],
+          ["equineheatindex","Kualoa Equine Weather","Equine heat-index weather for the Kualoa and Kaʻaʻawa area, with low-to-extreme risk bands."]
         ]},
-        { id: "games", name: "Games", blurb: "Board games, arcade games, and puzzles that run in the browser.", items: [
-          ["hnefatafl","Hnefatafl","The Viking board game of a besieged king and his defenders."],
-          ["orlog","Orlog","A dice and favor game of Norse warriors."],
-          ["papergames","Paper Games","Classic pencil-and-paper games, ready to play on screen."],
-          ["worm","Worm","A snake-style arcade game."],
-          ["cinder","Cinder","A browser game from the same workshop."],
-          ["jumanji","Jumanji","A board game that comes to life."],
-          ["choreheist","Chore Heist","A household chore game with a heist twist."],
-          ["parkbreach","Park Breach","A park containment breakout game."],
-          ["bygp","Backyard Grand Prix","A kart racing game for up to four players, designed so phones can double as controllers.",true],
-          ["aquarium","Aquarium","A tank to watch and tend."]
+        { id: "weather", name: "Weather & Field Tools", blurb: "Live conditions and field instruments for the windward coast and beyond.", items: [
+          ["siov","Kāneʻohe Bay Vessel Weather","Vessel weather for Kualoa's Secret Island and Ocean Voyage: tides, measured wind, and sailing times.",true],
+          ["valley_weather","Koʻolau Valley Weather","Live NOAA forecasts for Hakipuʻu, Kualoa, and Kaʻaʻawa valleys, with weather named in traditional Hawaiian."],
+          ["osint-map-tool","OSINT Map Tool","A one-pin OSINT console: Esri World Imagery Wayback satellite swipe plus sun and shadow math for any location."]
         ]},
-        { id: "tools", name: "Tools & Curiosities", blurb: "Small calculators, oracles, and experiments.", items: [
-          ["compass","The Compass","Points to what its holder desires most instead of magnetic north. The needle goes erratic if the holder is conflicted or dishonest with themselves."],
+        { id: "games", name: "Games", blurb: "Board games, arcade games, party games, and small worlds that run in the browser.", items: [
+          ["velvet-rail-pool","Velvet Rail","An after-dark mobile pool game: 8-ball, 9-ball, practice, pass-and-play, AI opponent, and a pocket-cam replay.",true],
+          ["runner","Dinosaur Game","A Chrome-dinosaur-style runner with six playable dinosaurs whose stats affect the run."],
+          ["parkbreach","Chaos Park","Build and run a dinosaur park — fences, power, guards, ratings — and survive the breach."],
+          ["oahu","Oʻahu Moped Ride","A stylized low-poly Oʻahu to free-roam by moped, with traffic, weather, deliveries, and 16 landmark postcards."],
+          ["bygp","Backyard Grand Prix","Build a vehicle from cardboard, LEGO, or marker pen, photograph it, and race split-screen with up to four controllers."],
+          ["scrap","Scrap Canyon","A buggy racer: three laps, five scavengers, and nitro refilled by near misses and drifts."],
+          ["wasteland","Wasteland Run","A canyon-circuit nitro racer — no mercy, no refunds."],
+          ["cinder","Cinder Vault","A first-person shooter in one HTML file; every texture, model, room, sound, and note is generated by code."],
+          ["plunder","Plunder Tide","A pirate party board game: grab chests, sail back to your flag, first to bank five gold wins.",false,""],
+          ["d20","Torchlight Council","A dice-driven fantasy party adventure; escape together or face a total party wipe."],
+          ["worm","Worm Skirmish","Name your worms and fight: two players or versus CPU, knock the other team out by damage or drowning."],
+          ["jumanji","Jumanji — 8-Bit Edition","The dice-and-token board game in 8-bit form; doubles roll again, first to the end wins."],
+          ["orlog","Tavern Games","A tavern shelf of classic board games: Orlog, Nine and Six Men's Morris, Fanorona, and checkers."],
+          ["hnefatafl","Hnefatafl","The Viking game of kings in four rulesets, against the computer or a second player."],
+          ["papergames","Paper Games","The games you played in the back of class, for two players on one screen — blue pen versus red pen."],
+          ["choreheist","Chore Heist","Household chores as quests on a map: send a quest, claim the reward, report back to HQ."],
+          ["moviematch","Movie Match","Build a deck, everyone swipes, and the first film everyone likes wins — movies, TV, or games."],
+          ["deepdive","Deep Dive","Seven questions; the more niche your answers, the deeper you sink."],
+          ["personality_train","Train Personality Quiz","Discover your inner train personality based on how you handle different situations."],
+          ["Magic8","Magic 8 Ball","Ask a question, shake, and get an answer."]
+        ]},
+        { id: "creative", name: "Creative & Media", blurb: "Photo tools, small worlds, oracles, and curiosities.", items: [
+          ["underwater","Underwater Photo Fix","Bring back the reds the ocean took: mask the subject so it warms fully while the water stays blue.",true],
+          ["panorama","Panorama Tool","Turn a panorama into a sphere or tiny world, or slice it into Instagram carousel sections."],
+          ["lowpoly-prehistoric","Low-Poly Prehistoric Showcase","A low-poly prehistoric animal showcase; hover to identify, click to zoom in."],
+          ["aquarium","Paleo Seas","A procedural prehistoric sea where Paleozoic through Cretaceous animals share one reef, all generated from code."],
+          ["videostore","Night Owl Video","A walkable 3D retro video store: pull cases from the shelves, flip them over, stack your rentals."],
+          ["calendar","Round Year Calendar","A circular year calendar with Gregorian, 13-moons, Hawaiian-month, and wheel-of-the-year views."],
+          ["oracle","Angels and Ancestors Oracle","A digital oracle deck with guidance on intention, shuffling, and reading reversed cards."],
+          ["compass","The Compass","Points to what its holder desires most instead of magnetic north; erratic when the holder is conflicted."],
           ["notnorth","Not North","A variation on the compass that points to the holder's deepest desire."],
-          ["Magic8","Magic 8 Ball","Ask a question, shake, and get an answer."],
-          ["oracle","Oracle","Ask the oracle and see what it says."],
-          ["moviematch","Movie Match","Helps a group settle on a movie to watch."],
-          ["equineheatindex","Equine Heat Index","A simple calculator for the equine heat index."],
-          ["horseboard","Horse Board","A board for keeping track of the horses."],
-          ["LyonFamilyClock","Lyon Family Clock","A clock built for the family."],
-          ["personality_train","Personality Train","A personality quiz built around trains."]
+          ["LyonFamilyClock","The Family Clock","A fullscreen family clock with optional tick sound."],
+          ["linktree","NedryLand Terminal","A Jurassic Park-inspired user terminal and link hub, Isla Nublar node."]
         ]},
-        { id: "arrc", name: "Alaska Railroad Archive", blurb: "Operations tools built during my time with the Alaska Railroad.", items: [
-          ["NOAA_ARRC_WeatherUpdate","ARRC Weather Update","NOAA weather updates built for Alaska Railroad operations."],
-          ["arrc_worstcase","ARRC Worst Case","Worst-case scenario tool for ARRC planning."],
-          ["worstcase_ptepp","Worst Case PTEPP","Worst-case planning for the PTEPP."],
-          ["arrc_commentary","ARRC Commentary","Commentary and guest narration support."],
-          ["360test","360 Test","A 360 view test."]
+        { id: "arrc", name: "Alaska Railroad Archive", blurb: "Operations tools and games built during my time with the Alaska Railroad.", items: [
+          ["arrc_commentary","ARRC Guest Services Narration","Alaska Railroad tour-guide commentary from Seward to Broad Pass, with guide notes."],
+          ["arrc_worstcase","Worst-Case Survival Game","The Worst-Case Scenario game, Alaska Railroad polling edition."],
+          ["worstcase_ptepp","Worst Case PTEPP","The Worst-Case Scenario game, Alaska Railroad PTEPP edition, with team points and diesel decisions."],
+          ["NOAA_ARRC_WeatherUpdate","ARRC Weather Low-Temp Tool","NOAA weekend low-temperature forecasts for Alaska Railroad operations."],
+          ["360test","Train Car Virtual Tour","A 360-degree virtual tour of a train car."]
         ]}
       ];
 
@@ -709,12 +744,14 @@
 
         const grid = document.createElement('section');
         grid.className = 'gallery';
-        for (const [slug, name, desc, feature] of g.items) {
+        for (const [slug, name, desc, feature, liveOverride] of g.items) {
           const card = document.createElement('div');
           card.className = 'project' + (feature ? ' feature' : '');
           card.id = slug;
           card.dataset.title = name;
-          card.dataset.url = base + slug + '/';
+          card.dataset.url = liveOverride === '' ? 'https://github.com/sabertoothlyon/' + slug : (liveOverride || base + slug + '/');
+          card.dataset.repo = 'https://github.com/sabertoothlyon/' + slug;
+          card.dataset.live = liveOverride === '' ? '' : (liveOverride || base + slug + '/');
 
           const car = document.createElement('div');
           car.className = 'image-carousel';
@@ -755,7 +792,20 @@
           dp.textContent = desc;
           details.appendChild(dp);
 
-          card.append(car, h3, more, details);
+          const open = document.createElement('p');
+          open.className = 'open';
+          if (card.dataset.live) {
+            const live = document.createElement('a');
+            live.href = card.dataset.live; live.target = '_blank'; live.rel = 'noopener';
+            live.textContent = 'Live site ↗';
+            open.appendChild(live);
+            open.appendChild(document.createTextNode('  ·  '));
+          }
+          const repo = document.createElement('a');
+          repo.href = card.dataset.repo; repo.target = '_blank'; repo.rel = 'noopener';
+          repo.textContent = 'GitHub repo ↗';
+          open.appendChild(repo);
+          card.append(car, h3, more, details, open);
           grid.appendChild(card);
           bindProject(card);
         }
