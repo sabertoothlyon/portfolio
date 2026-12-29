@@ -113,6 +113,7 @@
   .image-carousel { position: relative; width: 100%; overflow: hidden; }
   .carousel-images { display: flex; transition: transform 0.3s ease-in-out; }
   .carousel-images img { width: 100%; flex-shrink: 0; }
+  .carousel-images > * { width: 100%; flex: 0 0 100%; }
   .carousel-prev, .carousel-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.7); border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; z-index: 2; }
   .carousel-prev { left: 10px; }
   .carousel-next { right: 10px; }
@@ -676,6 +677,25 @@
       // ---------- Interactive projects ----------
       // To add one: add a line to a group. [repo folder, title, description, feature?]
       const base = "https://sabertoothlyon.github.io/";
+      // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
+      const galleries = {
+        "windward-oahu-flora-test": [
+          ["images/windward-oahu-flora-test-closeup.jpg", "Leaf-card and bark close-up", "contain"],
+          ["images/windward-oahu-flora-test-flat.jpg", "Flat starting point"]
+        ],
+        "kualoadrive": [
+          ["images/kualoadrive-golden.jpg", "Golden hour over the Koʻolau"],
+          ["images/kualoadrive-night.jpg", "Night, building lights and headlights on"],
+          ["images/kualoadrive-shower.jpg", "Trade-wind shower"]
+        ],
+        "starlight-video": [
+          ["images/starlight-video-phone.jpg", "Phone view of the rental store", "contain"]
+        ],
+        "moviematch": [
+          ["images/moviematch-wandering.jpg", "Projector screen wandering while everyone chooses"],
+          ["images/moviematch-landed.jpg", "Projection landed on the back wall for the reveal"]
+        ]
+      };
       const groups = [
         { id: "featured", name: "Featured", blurb: "Highlights from the collection below — the same projects, gathered up top.", items: [
           ["PilinaKualoa","Pilina Kualoa","Pin to Oʻahu rebuilt as a crisp SVG Spilhaus ocean map: typed ocean and country labels, four color themes, tap anywhere for its country and the way to Kualoa."],
@@ -799,6 +819,17 @@
             img.replaceWith(ph);
           };
           imgs.appendChild(img);
+          for (const [src, caption, fit] of (galleries[slug] || [])) {
+            const extra = document.createElement('img');
+            extra.src = src;
+            extra.alt = name + ' — ' + caption;
+            extra.title = caption;
+            extra.loading = 'lazy';
+            extra.decoding = 'async';
+            if (fit === 'contain') { extra.style.objectFit = 'contain'; extra.style.background = '#111'; }
+            extra.onerror = () => extra.remove();
+            imgs.appendChild(extra);
+          }
           const prev = document.createElement('button');
           prev.className = 'carousel-prev'; prev.textContent = '❮';
           const next = document.createElement('button');
@@ -834,6 +865,7 @@
           card.append(car, h3, more, details, open);
           grid.appendChild(card);
           bindProject(card);
+          if (imgs.children.length > 1) initCarousel(car);
         }
         host.append(title, grid);
 
