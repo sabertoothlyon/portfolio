@@ -689,26 +689,839 @@
       const base = "https://sabertoothlyon.github.io/";
       // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
       const galleries = {
-        "windward-oahu-flora-test": [
-          ["images/windward-oahu-flora-test-closeup.jpg", "Leaf-card and bark close-up", "contain"],
-          ["images/windward-oahu-flora-test-flat.jpg", "Flat starting point"]
+        "horseboard": [
+                [
+                        "images/horseboard-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/horseboard-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/horseboard-4.svg",
+                        "Vice Sunset theme"
+                ]
         ],
-        "kualoadrive": [
-          ["images/kualoadrive-golden.jpg", "Golden hour over the Koʻolau"],
-          ["images/kualoadrive-night.jpg", "Night, building lights and headlights on"],
-          ["images/kualoadrive-shower.jpg", "Trade-wind shower"]
+        "equineheatindex": [
+                [
+                        "images/equineheatindex-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/equineheatindex-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/equineheatindex-4.svg",
+                        "Scrolled view"
+                ]
         ],
-        "starlight-night-owl": [
-          ["images/starlight-video-phone.jpg", "Phone view of the rental store", "contain"]
+        "HB_canopy": [
+                [
+                        "images/HB_canopy-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/HB_canopy-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/HB_canopy-4.svg",
+                        "Scrolled view"
+                ]
         ],
-        "oahu": [
-          ["images/oahu-before.jpg", "Before the nostalgic PCG workover"]
+        "scrap": [
+                [
+                        "images/scrap-2.svg",
+                        "Scrap Canyon — desktop view"
+                ],
+                [
+                        "images/scrap-3.svg",
+                        "Scrap Canyon — portrait phone view"
+                ],
+                [
+                        "images/scrap-4.svg",
+                        "Scrap Canyon — pirate theme"
+                ]
         ],
         "moviematch": [
-          ["images/moviematch-wandering.jpg", "Projector screen wandering while everyone chooses"],
-          ["images/moviematch-landed.jpg", "Projection landed on the back wall for the reveal"]
+                [
+                        "images/moviematch-wandering.jpg",
+                        "Projector screen wandering while everyone chooses"
+                ],
+                [
+                        "images/moviematch-landed.jpg",
+                        "Projection landed on the back wall for the reveal"
+                ],
+                [
+                        "images/moviematch-4.svg",
+                        "Movie Match — portrait phone view"
+                ]
+        ],
+        "lowpoly-prehistoric-realistic": [
+                [
+                        "images/lowpoly-prehistoric-realistic-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/lowpoly-prehistoric-realistic-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/lowpoly-prehistoric-realistic-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "pilina": [
+                [
+                        "images/pilina-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/pilina-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/pilina-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "velvet-rail-pool": [
+                [
+                        "images/velvet-rail-pool-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/velvet-rail-pool-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/velvet-rail-pool-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "calendar": [
+                [
+                        "images/calendar-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/calendar-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/calendar-4.svg",
+                        "Vessel Ops theme"
+                ]
+        ],
+        "kualoadrive": [
+                [
+                        "images/kualoadrive-golden.jpg",
+                        "Golden hour over the Koʻolau"
+                ],
+                [
+                        "images/kualoadrive-night.jpg",
+                        "Night, building lights and headlights on"
+                ],
+                [
+                        "images/kualoadrive-shower.jpg",
+                        "Trade-wind shower"
+                ],
+                [
+                        "images/kualoadrive-2.svg",
+                        "Portrait view"
+                ]
+        ],
+        "papergames": [
+                [
+                        "images/papergames-2.svg",
+                        "Paper Games — desktop view"
+                ],
+                [
+                        "images/papergames-3.svg",
+                        "Paper Games — portrait phone view"
+                ],
+                [
+                        "images/papergames-4.svg",
+                        "Paper Games — compact desktop view"
+                ]
+        ],
+        "compass": [
+                [
+                        "images/compass-2.svg",
+                        "Desktop view, lid opened"
+                ],
+                [
+                        "images/compass-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/compass-4.svg",
+                        "Pirate theme"
+                ]
+        ],
+        "linktree": [
+                [
+                        "images/linktree-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/linktree-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/linktree-4.svg",
+                        "Link list, compact view"
+                ]
+        ],
+        "oracle": [
+                [
+                        "images/oracle-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/oracle-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/oracle-4.svg",
+                        "The deck, compact view"
+                ]
+        ],
+        "runner": [
+                [
+                        "images/runner-2.svg",
+                        "Dinosaur Game — desktop view"
+                ],
+                [
+                        "images/runner-3.svg",
+                        "Dinosaur Game — portrait phone view"
+                ],
+                [
+                        "images/runner-4.svg",
+                        "Dinosaur Game — pirate theme"
+                ]
+        ],
+        "hnefatafl": [
+                [
+                        "images/hnefatafl-2.svg",
+                        "Hnefatafl — desktop view"
+                ],
+                [
+                        "images/hnefatafl-3.svg",
+                        "Hnefatafl — portrait phone view"
+                ],
+                [
+                        "images/hnefatafl-4.svg",
+                        "Hnefatafl — pirate theme"
+                ]
+        ],
+        "cinder": [
+                [
+                        "images/cinder-2.svg",
+                        "Cinder Vault — desktop view"
+                ],
+                [
+                        "images/cinder-3.svg",
+                        "Cinder Vault — portrait phone view"
+                ],
+                [
+                        "images/cinder-4.svg",
+                        "Cinder Vault — pirate theme"
+                ]
+        ],
+        "konane": [
+                [
+                        "images/konane-2.svg",
+                        "Kōnane — desktop view"
+                ],
+                [
+                        "images/konane-3.svg",
+                        "Kōnane — portrait phone view"
+                ],
+                [
+                        "images/konane-4.svg",
+                        "Kōnane — pirate theme"
+                ]
+        ],
+        "wasteland": [
+                [
+                        "images/wasteland-2.svg",
+                        "Wasteland Run — desktop view"
+                ],
+                [
+                        "images/wasteland-3.svg",
+                        "Wasteland Run — portrait phone view"
+                ],
+                [
+                        "images/wasteland-4.svg",
+                        "Wasteland Run — compact desktop view"
+                ]
+        ],
+        "orlog": [
+                [
+                        "images/orlog-2.svg",
+                        "Orlog — desktop view"
+                ],
+                [
+                        "images/orlog-3.svg",
+                        "Orlog — portrait phone view"
+                ],
+                [
+                        "images/orlog-4.svg",
+                        "Orlog — pirate theme"
+                ]
+        ],
+        "lowpoly-prehistoric": [
+                [
+                        "images/lowpoly-prehistoric-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/lowpoly-prehistoric-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/lowpoly-prehistoric-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "worstcase_ptepp": [
+                [
+                        "images/worstcase_ptepp-2.svg",
+                        "Splash screen, desktop view"
+                ],
+                [
+                        "images/worstcase_ptepp-3.svg",
+                        "Category board, portrait view"
+                ],
+                [
+                        "images/worstcase_ptepp-4.svg",
+                        "Splash screen, compact view"
+                ]
+        ],
+        "deepdive": [
+                [
+                        "images/deepdive-2.svg",
+                        "Deep Dive — desktop view"
+                ],
+                [
+                        "images/deepdive-3.svg",
+                        "Deep Dive — portrait phone view"
+                ],
+                [
+                        "images/deepdive-4.svg",
+                        "Deep Dive — compact desktop view"
+                ]
+        ],
+        "windward-oahu-flora": [
+                [
+                        "images/windward-oahu-flora-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/windward-oahu-flora-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/windward-oahu-flora-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "LyonFamilyClock": [
+                [
+                        "images/LyonFamilyClock-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/LyonFamilyClock-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/LyonFamilyClock-4.svg",
+                        "Demo mode, compact view"
+                ]
+        ],
+        "arrc_worstcase": [
+                [
+                        "images/arrc_worstcase-2.svg",
+                        "Host lobby, desktop view"
+                ],
+                [
+                        "images/arrc_worstcase-3.svg",
+                        "Host lobby, portrait view"
+                ],
+                [
+                        "images/arrc_worstcase-4.svg",
+                        "Host lobby, compact view"
+                ]
+        ],
+        "plunder": [
+                [
+                        "images/plunder-2.svg",
+                        "Plunder Tide — desktop view"
+                ],
+                [
+                        "images/plunder-3.svg",
+                        "Plunder Tide — portrait phone view"
+                ],
+                [
+                        "images/plunder-4.svg",
+                        "Plunder Tide — pirate theme"
+                ]
+        ],
+        "panorama": [
+                [
+                        "images/panorama-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/panorama-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/panorama-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "personality_train": [
+                [
+                        "images/personality_train-2.svg",
+                        "Train Personality Quiz — desktop view"
+                ],
+                [
+                        "images/personality_train-3.svg",
+                        "Train Personality Quiz — portrait phone view"
+                ],
+                [
+                        "images/personality_train-4.svg",
+                        "Train Personality Quiz — compact desktop view"
+                ]
+        ],
+        "aquarium": [
+                [
+                        "images/aquarium-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/aquarium-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/aquarium-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "valley_weather": [
+                [
+                        "images/valley_weather-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/valley_weather-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/valley_weather-4.svg",
+                        "Scrolled view"
+                ]
+        ],
+        "siov": [
+                [
+                        "images/siov-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/siov-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/siov-4.svg",
+                        "Manuals & live cameras"
+                ]
+        ],
+        "arrc_commentary": [
+                [
+                        "images/arrc_commentary-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/arrc_commentary-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/arrc_commentary-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "tuner": [
+                [
+                        "images/tuner-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/tuner-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/tuner-4.svg",
+                        "Scrolled view"
+                ]
+        ],
+        "osint-map-tool": [
+                [
+                        "images/osint-map-tool-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/osint-map-tool-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/osint-map-tool-4.svg",
+                        "Scrolled view"
+                ]
+        ],
+        "windward-oahu-flora-test": [
+                [
+                        "images/windward-oahu-flora-test-closeup.jpg",
+                        "Leaf-card and bark close-up",
+                        "contain"
+                ],
+                [
+                        "images/windward-oahu-flora-test-flat.jpg",
+                        "Flat starting point"
+                ],
+                [
+                        "images/windward-oahu-flora-test-2.svg",
+                        "Portrait view"
+                ]
+        ],
+        "choreheist": [
+                [
+                        "images/choreheist-2.svg",
+                        "Chore Heist — desktop view"
+                ],
+                [
+                        "images/choreheist-3.svg",
+                        "Chore Heist — portrait phone view"
+                ],
+                [
+                        "images/choreheist-4.svg",
+                        "Chore Heist — compact desktop view"
+                ]
+        ],
+        "pilinawalk": [
+                [
+                        "images/pilinawalk-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/pilinawalk-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/pilinawalk-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "notnorth": [
+                [
+                        "images/notnorth-2.svg",
+                        "Desktop view, lid opened"
+                ],
+                [
+                        "images/notnorth-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/notnorth-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "jumanji": [
+                [
+                        "images/jumanji-2.svg",
+                        "Jumanji — desktop view"
+                ],
+                [
+                        "images/jumanji-3.svg",
+                        "Jumanji — portrait phone view"
+                ],
+                [
+                        "images/jumanji-4.svg",
+                        "Jumanji — pirate theme"
+                ]
+        ],
+        "paddock11": [
+                [
+                        "images/paddock11-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/paddock11-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/paddock11-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "360test": [
+                [
+                        "images/360test-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/360test-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/360test-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "dinosaur-game-realistic": [
+                [
+                        "images/dinosaur-game-realistic-2.svg",
+                        "Dinosaur Game — Realistic — desktop view"
+                ],
+                [
+                        "images/dinosaur-game-realistic-3.svg",
+                        "Dinosaur Game — Realistic — portrait phone view"
+                ],
+                [
+                        "images/dinosaur-game-realistic-4.svg",
+                        "Dinosaur Game — Realistic — compact desktop view"
+                ]
+        ],
+        "d20": [
+                [
+                        "images/d20-2.svg",
+                        "Torchlight Council — desktop view"
+                ],
+                [
+                        "images/d20-3.svg",
+                        "Torchlight Council — portrait phone view"
+                ],
+                [
+                        "images/d20-4.svg",
+                        "Torchlight Council — pirate theme"
+                ]
+        ],
+        "oahu": [
+                [
+                        "images/oahu-before.jpg",
+                        "Before the nostalgic PCG workover"
+                ],
+                [
+                        "images/oahu-3.svg",
+                        "Oʻahu Moped Ride — portrait phone view"
+                ],
+                [
+                        "images/oahu-4.svg",
+                        "Oʻahu Moped Ride — compact desktop view"
+                ]
+        ],
+        "starlight-night-owl": [
+                [
+                        "images/starlight-video-phone.jpg",
+                        "Phone view of the rental store",
+                        "contain"
+                ],
+                [
+                        "images/starlight-night-owl-3.svg",
+                        "Inside the rental store, desktop view"
+                ],
+                [
+                        "images/starlight-night-owl-4.svg",
+                        "Store entrance, compact view"
+                ]
+        ],
+        "dinosaur-game-v2": [
+                [
+                        "images/dinosaur-game-v2-2.svg",
+                        "Dinosaur Game v2 — desktop view"
+                ],
+                [
+                        "images/dinosaur-game-v2-3.svg",
+                        "Dinosaur Game v2 — portrait phone view"
+                ],
+                [
+                        "images/dinosaur-game-v2-4.svg",
+                        "Dinosaur Game v2 — compact desktop view"
+                ]
+        ],
+        "bygp": [
+                [
+                        "images/bygp-2.svg",
+                        "Backyard Grand Prix — desktop view"
+                ],
+                [
+                        "images/bygp-3.svg",
+                        "Backyard Grand Prix — portrait phone view"
+                ],
+                [
+                        "images/bygp-4.svg",
+                        "Backyard Grand Prix — compact desktop view"
+                ]
+        ],
+        "kualoa_field_guide": [
+                [
+                        "images/kualoa_field_guide-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/kualoa_field_guide-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/kualoa_field_guide-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "straight-talk-hotspot": [
+                [
+                        "images/straight-talk-hotspot-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/straight-talk-hotspot-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/straight-talk-hotspot-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "Magic8": [
+                [
+                        "images/Magic8-2.svg",
+                        "Magic 8 Ball — desktop view"
+                ],
+                [
+                        "images/Magic8-3.svg",
+                        "Magic 8 Ball — portrait phone view"
+                ],
+                [
+                        "images/Magic8-4.svg",
+                        "Magic 8 Ball — compact desktop view"
+                ]
+        ],
+        "PilinaKualoa": [
+                [
+                        "images/PilinaKualoa-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/PilinaKualoa-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/PilinaKualoa-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "NOAA_ARRC_WeatherUpdate": [
+                [
+                        "images/NOAA_ARRC_WeatherUpdate-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/NOAA_ARRC_WeatherUpdate-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/NOAA_ARRC_WeatherUpdate-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "olelo": [
+                [
+                        "images/olelo-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/olelo-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/olelo-4.svg",
+                        "Lesson view"
+                ]
+        ],
+        "parkbreach": [
+                [
+                        "images/parkbreach-2.svg",
+                        "Chaos Park — desktop view"
+                ],
+                [
+                        "images/parkbreach-3.svg",
+                        "Chaos Park — portrait phone view"
+                ],
+                [
+                        "images/parkbreach-4.svg",
+                        "Chaos Park — pirate theme"
+                ]
+        ],
+        "murdr": [
+                [
+                        "images/murdr-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/murdr-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/murdr-4.svg",
+                        "Compact view"
+                ]
+        ],
+        "worm": [
+                [
+                        "images/worm-2.svg",
+                        "Worm Skirmish — desktop view"
+                ],
+                [
+                        "images/worm-3.svg",
+                        "Worm Skirmish — portrait phone view"
+                ],
+                [
+                        "images/worm-4.svg",
+                        "Worm Skirmish — compact desktop view"
+                ]
+        ],
+        "wallpaperkualoa": [
+                [
+                        "images/wallpaperkualoa-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/wallpaperkualoa-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/wallpaperkualoa-4.svg",
+                        "Vice Sunset theme"
+                ]
+        ],
+        "underwater": [
+                [
+                        "images/underwater-2.svg",
+                        "Desktop view"
+                ],
+                [
+                        "images/underwater-3.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/underwater-4.svg",
+                        "Compact view"
+                ]
         ]
-      };
+};
       const groups = [
         { id: "featured", name: "Featured", blurb: "Highlights from the collection below — the same projects, gathered up top.", items: [
           ["PilinaKualoa","Pilina Kualoa","Pin to Oʻahu rebuilt as a crisp SVG Spilhaus ocean map: typed ocean and country labels, four color themes, tap anywhere for its country and the way to Kualoa."],
