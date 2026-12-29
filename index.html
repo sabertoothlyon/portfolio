@@ -47,6 +47,13 @@
   .web-project .open { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 500; }
   .project .open { margin-top: 0.8rem; font-size: 0.85rem; font-weight: 500; }
   .project .open a { color: #111; }
+  .project .variants { margin-top: 0.45rem; font-size: 0.82rem; line-height: 1.7; }
+  .project .variants a { color: #333; text-decoration: underline; text-underline-offset: 2px; }
+  .mode-toggle { display:flex; gap:.4rem; margin-top:.6rem; flex-wrap:wrap; }
+  .mode-toggle a { border:1px solid #111; border-radius:999px; padding:.35rem .7rem; font-size:.82rem; font-weight:600; color:#111; text-decoration:none; }
+  .mode-toggle a:hover { background:#111; color:#fff; }
+  details.experiments > summary { cursor:pointer; font-weight:700; padding:1rem 2rem 0; }
+  details.experiments .gallery { padding-top:1rem; }
   .web-project.feature { border-left: 4px solid #111; background-color: #f4f4f4; }
 
   /* Intro and case studies */
@@ -179,6 +186,7 @@
     <ul>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="https://sabertoothlyon.github.io/linktree/" target="_blank" rel="noopener">Links</a></li>
+      <li><a href="https://sabertoothlyon.github.io/launcher/" target="_blank" rel="noopener">Launcher</a></li>
     </ul>
   </nav>
 
@@ -189,7 +197,7 @@
     </header>
 
     <div class="intro">
-      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — 63 of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">57</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
       <div class="links">
         <a href="#cases">Operations &amp; Experience</a>
         <a href="Resume.html">Resume</a>
@@ -1574,18 +1582,16 @@
         { id: "featured", name: "Featured", blurb: "Highlights from the collection below — the same projects, gathered up top.", items: [
           ["PilinaKualoa","Pilina Kualoa","Pin to Oʻahu rebuilt as a crisp SVG Spilhaus ocean map: typed ocean and country labels, four color themes, tap anywhere for its country and the way to Kualoa."],
           ["velvet-rail-pool","Velvet Rail","An after-dark mobile pool game: 8-ball, 9-ball, practice, pass-and-play, AI opponent, and a pocket-cam replay.",true],
-          ["kualoadrive","Kualoa Ranch Drive","A drivable 3D tour of Kualoa Ranch built on real map data, with auto-tour, sound, and top view."],
+          ["kualoadrive","Kualoa Valley Drive","A drivable 3D tour of Kualoa Ranch on real map data, in two render modes — Low Poly and Super High Detail — with auto-tour, sound, top view, and a rigged T. rex Easter egg patrolling the Jurassic Park log.",false,null,[["Low Poly","https://sabertoothlyon.github.io/kualoadrive-lowpoly/"],["Super High Detail","https://sabertoothlyon.github.io/kualoadrive/"],["Low Poly repo","https://github.com/sabertoothlyon/kualoadrive-lowpoly"]]],
           ["osint-map-tool","OSINT Map Tool","A one-pin OSINT console: Esri World Imagery Wayback satellite swipe plus sun and shadow math for any location."],
           ["tuner","Ukulele & Guitar Tuner","A lightweight tuner that listens through your phone microphone, with alternate tunings and reference tones."]
         ]},
         { id: "kualoa", name: "Kualoa & Hawaiʻi", blurb: "Guides, tools, and games built around Kualoa Ranch and Hawaiian culture.", items: [
           ["pilinawalk","Pilina Walk","A free, self-guided walk at Kualoa Ranch about pilina, the relationships that connect the Polynesian islands through voyaging, language, food, and shared practices.",true],
-          ["kualoadrive","Kualoa Ranch Drive","A drivable 3D tour of Kualoa Ranch built on real map data, with auto-tour, sound, and top view."],
-          ["kualoadrive-lowpoly","Kualoa Drive — Low Poly","The low-poly clone of Kualoa Drive: same routes, stops, seed shuffle and tree density, flat-shaded and faceted."],
+          ["kualoadrive","Kualoa Valley Drive","A drivable 3D tour of Kualoa Ranch on real map data, in two render modes — Low Poly and Super High Detail — with auto-tour, sound, top view, and a rigged T. rex Easter egg patrolling the Jurassic Park log.",false,null,[["Low Poly","https://sabertoothlyon.github.io/kualoadrive-lowpoly/"],["Super High Detail","https://sabertoothlyon.github.io/kualoadrive/"],["Low Poly repo","https://github.com/sabertoothlyon/kualoadrive-lowpoly"]]],
           ["kualoa_field_guide","Kualoa Field Guide","An interactive field guide and map of Kualoa Ranch zones: Kaʻaʻawa, Kualoa, and Hakipuʻu."],
           ["wallpaperkualoa","Kualoa Ranch Live Wallpaper","An interactive Kualoa Ranch field-guide system with 16 indexed locations across three zones."],
-          ["windward-oahu-flora","Windward Oʻahu Flora & Fauna","A low-poly 3D showcase of windward Oʻahu plants and animals; hover any species to inspect it."],
-          ["windward-oahu-flora-test","Windward Oʻahu Flora — Realism Test","A test duplicate of the flora showcase applying a forest-realism method in steps: branch-grown trees, bark and moss materials, sky light, and mist, with a Flat-to-Final toggle."],
+          ["windward-oahu-flora","Windward Oʻahu Flora & Fauna","A 3D showcase of windward Oʻahu plants and animals in two modes: flat low-poly, and a realism pass with branch-grown trees, bark and moss, sky light, and mist. Hover any species to inspect it.",false,null,[["Realism mode","https://sabertoothlyon.github.io/windward-oahu-flora-test/"],["Realism repo","https://github.com/sabertoothlyon/windward-oahu-flora-test"]]],
           ["pilina","Pin to Oʻahu","Tap anywhere on the world map to place a pin and see its country and the way to Oʻahu."],
           ["PilinaKualoa","Pilina Kualoa","Pin to Oʻahu rebuilt as a crisp SVG Spilhaus ocean map: typed ocean and country labels, four color themes, tap anywhere for its country and the way to Kualoa."],
           ["olelo","Word Trail","A language-learning trail for ʻōlelo Hawaiʻi and Icelandic, with units, streaks, and XP."],
@@ -1594,23 +1600,18 @@
         ]},
         { id: "games", name: "Games", blurb: "Playable projects, from pool and runners to park chaos.", items: [
           ["velvet-rail-pool","Velvet Rail","An after-dark mobile pool game: 8-ball, 9-ball, practice, pass-and-play, AI opponent, and a pocket-cam replay.",true],
-          ["runner","Dinosaur Game","A Chrome-dinosaur-style runner with six playable dinosaurs whose stats affect the run."],
-          ["dinosaur-game-v2","Dinosaur Game v2","The dinosaur runner rebuilt in low-poly 3D: eight procedural dinosaurs from the prehistoric showcase, jump and duck in one HTML file."],
-          ["dinosaur-game-realistic","Dinosaur Game — Realistic","The same runner with a realistic-augmentation pass: sculpted forms, procedural Voronoi scale textures, feather cards, and SSS rim light."],
-          ["dinosaur-game-mint","Dinosaur Game — Mint Models","The runner with real 3D dinosaurs: nine GLB dinosaurs lazy-loaded per species, all auto-rigged with Idle/Walk/Run and jaw-opening Roar clips (tap to roar, synthesized sound), plus an orbit showcase page."],
+          ["dinosaur-game-mint","Dinosaur Game — Mint Models","The runner with real 3D dinosaurs: nine GLB dinosaurs lazy-loaded per species, all auto-rigged with Idle/Walk/Run and jaw-opening Roar clips (tap to roar, synthesized sound), plus an orbit showcase page. Earlier procedural versions are linked below.",false,null,[["Showcase","https://sabertoothlyon.github.io/dinosaur-game-mint/showcase.html"],["Original runner","https://sabertoothlyon.github.io/runner/"],["Low-poly v2","https://sabertoothlyon.github.io/dinosaur-game-v2/"],["Realistic pass","https://sabertoothlyon.github.io/dinosaur-game-realistic/"]]],
           ["parkbreach","Chaos Park","Build and run a dinosaur park — fences, power, guards, ratings — and survive the breach."],
           ["oahu","Oʻahu Moped Ride","A stylized low-poly Oʻahu to free-roam by moped, with traffic, weather, deliveries, and 16 landmark postcards."],
           ["bygp","Backyard Grand Prix","Build a vehicle from cardboard, LEGO, or marker pen, photograph it, and race split-screen with up to four controllers."],
           ["scrap","Scrap Canyon","A buggy racer: three laps, five scavengers, and nitro refilled by near misses and drifts."],
-          ["wasteland","Wasteland Run","A canyon-circuit nitro racer — no mercy, no refunds."],
+          ["wasteland","Wasteland Run","A post-apocalyptic canyon-circuit nitro racer: drift the bends, burn nitro on the straights, and outrun the pack — no mercy, no refunds."],
           ["cinder","Cinder Vault","A first-person shooter in one HTML file; every texture, model, room, sound, and note is generated by code."],
           ["plunder","Plunder Tide","A pirate party board game: grab chests, sail back to your flag, first to bank five gold wins."],
           ["worm","Worm Skirmish","Name your worms and fight: two players or versus CPU, knock the other team out by damage or drowning."],
           ["jumanji","Jumanji — 8-Bit Edition","The dice-and-token board game in 8-bit form; doubles roll again, first to the end wins."],
           ["choreheist","Chore Heist","Household chores as quests on a map: send a quest, claim the reward, report back to HQ."],
           ["moviematch","Movie Match","Build a deck, everyone swipes, and the first film everyone likes wins — movies, TV, or games."],
-          ["deepdive","Deep Dive","Seven questions; the more niche your answers, the deeper you sink."],
-          ["personality_train","Train Personality Quiz","Discover your inner train personality based on how you handle different situations."]
         ]},
         { id: "board-card", name: "Board & Card Games", blurb: "Traditional board games, dice, and card-table projects.", items: [
           ["konane","Kōnane","Hawaiian checkers in the browser: jump to capture, last player able to move wins."],
@@ -1618,46 +1619,51 @@
           ["hnefatafl","Hnefatafl","The Viking game of kings in four rulesets, against the computer or a second player."],
           ["papergames","Paper Games","The games you played in the back of class, for two players on one screen — blue pen versus red pen."],
           ["d20","Torchlight Council","A dice-driven fantasy party adventure; escape together or face a total party wipe."],
-          ["Magic8","Magic 8 Ball","Ask a question, shake, and get an answer."]
         ]},
         { id: "tools", name: "Tools & Utilities", blurb: "Everyday tools: tuning, data tracking, photos, and clocks.", items: [
+          ["launcher","Launcher","Every repo in one place: 135 repositories grouped with live-site and repo links, search, and Mine/Forks/Live filters — the full index behind this portfolio."],
           ["murdr","M.U.R.D.R.","A Jarvis-style vessel ops interface fronted by a ruthless protocol droid: voice commands, live Kāneʻohe weather, timers, and relentless meatbag mockery."],
           ["tuner","Ukulele & Guitar Tuner","A lightweight tuner that listens through your phone microphone, with alternate tunings and reference tones."],
           ["straight-talk-hotspot","Straight Talk Hotspot Data","A glanceable hotspot data gauge: paste the balance text, see burn rate, daily budget, and projected run-out, refill in one tap."],
           ["panorama","Panorama Tool","Turn a panorama into a sphere or tiny world, or slice it into Instagram carousel sections."],
           ["underwater","Underwater Photo Fix","Bring back the reds the ocean took: mask the subject so it warms fully while the water stays blue.",true],
           ["calendar","Round Year Calendar","A circular year calendar with Gregorian, 13-moons, Hawaiian-month, and wheel-of-the-year views."],
-          ["compass","The Compass","Points to what its holder desires most instead of magnetic north; erratic when the holder is conflicted."],
-          ["notnorth","Not North","A variation on the compass that points to the holder's deepest desire."],
-          ["LyonFamilyClock","The Family Clock","A fullscreen family clock with optional tick sound."]
+          ["compass","The Compass","Points to what its holder desires most instead of magnetic north; erratic when the holder is conflicted. Includes the Not North variant, which always points toward Hawaiʻi.",false,null,[["Not North","https://sabertoothlyon.github.io/notnorth/"],["Not North repo","https://github.com/sabertoothlyon/notnorth"]]],
         ]},
         { id: "weather", name: "Weather & Field Tools", blurb: "Weather, maps, and field operations tools.", items: [
-          ["siov","Kāneʻohe Bay Vessel Weather","Vessel weather for Kualoa's Secret Island and Ocean Voyage: tides, measured wind, and sailing times.",true],
+          ["siov","Kāneʻohe Bay Vessel Weather","Vessel weather for Kualoa's Secret Island and Ocean Voyage: tides, measured wind, sailing times, live cameras plus a looping playlist camera, CCTV effect, and an offline Ask-the-Manual panel.",true],
           ["valley_weather","Koʻolau Valley Weather","Live NOAA forecasts for Hakipuʻu, Kualoa, and Kaʻaʻawa valleys, with weather named in traditional Hawaiian."],
           ["osint-map-tool","OSINT Map Tool","A one-pin OSINT console: Esri World Imagery Wayback satellite swipe plus sun and shadow math for any location."],
-          ["horseboard","Horse Board","A board for keeping track of the horses, with a companion spreadsheet template."],
+          ["horseboard","Horse Board","A live operations board for Kualoa's horses — assignments, status, and notes for the paddock team, with a companion spreadsheet template."],
           ["equineheatindex","Kualoa Equine Weather","Equine heat-index weather for the Kualoa and Kaʻaʻawa area, with low-to-extreme risk bands."]
         ]},
         { id: "creative", name: "Creative & Media", blurb: "Media, art, and storytelling projects.", items: [
           ["solar-system","Solar System Mobile","A rotating solar system hanging like a play mobile — every planet is a real NASA/JPL surface map wrapped on a sphere, Saturn with its Cassini ring profile. Tap or flick a planet and it wobbles on its string."],
           ["beast-library","The Beast's Library","A Beauty-and-the-Beast two-story library holding all 1,817 books from my bookmarks — rolling ladder, balcony, candlelight. Pull any book off the shelf and read its back cover."],
           ["starlight-night-owl","Starlight Night Owl","Starlight + Night Owl combined: one walkable 3D rental store with 4,417 titles — 3,713 movies, 630 TV, 60 vinyl albums and 14 games. Pull cases, flip them over, stack your rentals."],
-          ["aquarium","Paleo Seas","A procedural prehistoric sea where Paleozoic through Cretaceous animals share one reef, all generated from code."],
-          ["aquarium-mint","Aquarium Mint","A Hawaiʻi-blue aquarium with real Mint 3D animals — a rigged, animated megalodon hero plus sharks, whale, dolphins, manta, honu and reef fish. Stand at the glass window or drive the yellow sub."],
-          ["lowpoly-prehistoric","Low-Poly Prehistoric Showcase","A low-poly prehistoric animal showcase; hover to identify, click to zoom in."],
-          ["lowpoly-prehistoric-realistic","Prehistoric Showcase — Realistic","The low-poly showcase rebuilt realistic: anatomical forms, procedural scale skin, a feathered Velociraptor, and idle life in all eight animals."],
+          ["aquarium","Paleo Seas","A procedural prehistoric sea in bright Hawaiʻi blue: stand at a large aquarium window or drive a yellow research sub past Paleozoic-to-Cretaceous animals, with a wildlife-density toggle. Sister tank: Aquarium Mint.",false,null,[["Sister tank: Aquarium Mint","https://sabertoothlyon.github.io/aquarium-mint/"]]],
+          ["aquarium-mint","Aquarium Mint","A Hawaiʻi-blue aquarium with real Mint 3D animals that actually swim — a rigged, animated megalodon hero plus sharks, whale, dolphins, manta, honu and reef fish, with banking turns and shader swim-bend. Stand at the glass window or drive the yellow sub. Sister tank: Paleo Seas.",false,null,[["Sister tank: Paleo Seas","https://sabertoothlyon.github.io/aquarium/"]]],
+          ["lowpoly-prehistoric","Prehistoric Showcase","Eight prehistoric animals in two render modes — flat low-poly and a realistic pass with anatomical forms, procedural scale skin, a feathered Velociraptor, and idle life. Hover to identify, click to zoom in.",false,null,[["Realistic mode","https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/"],["Realistic repo","https://github.com/sabertoothlyon/lowpoly-prehistoric-realistic"],["Rigged showcase","https://sabertoothlyon.github.io/dinosaur-game-mint/showcase.html"]]],
           ["oracle","Angels and Ancestors Oracle","A digital oracle deck with guidance on intention, shuffling, and reading reversed cards."],
-          ["linktree","NedryLand Terminal","A Jurassic Park-inspired user terminal and link hub, Isla Nublar node."]
+          ["linktree","NedryLand Terminal","A Jurassic Park-inspired user terminal and curated link hub — the Isla Nublar node front door to the best projects, ah ah ah, you didn't say the magic word."]
+        ]},
+        { id: "experiments", name: "Small Experiments", blurb: "Smaller one-off pieces, kept for the record.", collapsed: true, items: [
+          ["deepdive","Deep Dive","A personality dive in seven questions; the more niche your answers, the deeper you sink toward the trench floor."],
+          ["personality_train","Train Personality Quiz","Discover your inner train personality based on how you handle different situations."],
+          ["Magic8","Magic 8 Ball","The classic Magic 8 Ball in the browser: ask a question, shake, and get your answer from the blue window."],
+          ["LyonFamilyClock","The Family Clock","A fullscreen family clock for a wall display, with large readable hands and optional tick sound."],
+          ["360test","Train Car Virtual Tour","A 360-degree virtual tour inside an Alaska Railroad train car — drag to look around the cabin."]
         ]},
         { id: "arrc", name: "Alaska Railroad Archive", blurb: "Operations tools and games built during my time with the Alaska Railroad.", items: [
           ["arrc_commentary","ARRC Guest Services Narration","Alaska Railroad tour-guide commentary from Seward to Broad Pass, with guide notes."],
-          ["arrc_worstcase","Worst-Case Survival Game","The Worst-Case Scenario game, Alaska Railroad polling edition."],
-          ["worstcase_ptepp","Worst Case PTEPP","The Worst-Case Scenario game, Alaska Railroad PTEPP edition, with team points and diesel decisions."],
+          ["arrc_worstcase","Worst-Case Survival Game","The Worst-Case Scenario game in two Alaska Railroad editions: the polling edition, and the PTEPP edition with team points and diesel decisions.",false,null,[["PTEPP edition","https://sabertoothlyon.github.io/worstcase_ptepp/"],["PTEPP repo","https://github.com/sabertoothlyon/worstcase_ptepp"]]],
           ["NOAA_ARRC_WeatherUpdate","ARRC Weather Low-Temp Tool","NOAA weekend low-temperature forecasts for Alaska Railroad operations."],
-          ["360test","Train Car Virtual Tour","A 360-degree virtual tour of a train car."]
         ]}
       ];
 
+      const uniqueCount = new Set(groups.filter(g => g.id !== 'featured').flatMap(g => g.items.map(i => i[0]))).size;
+      const countEl = document.getElementById('project-count');
+      if (countEl) countEl.textContent = uniqueCount;
       const host = document.getElementById('web-projects');
       const navList = document.getElementById('web-nav');
       for (const g of groups) {
@@ -1672,7 +1678,7 @@
 
         const grid = document.createElement('section');
         grid.className = 'gallery';
-        for (const [slug, name, desc, feature, liveOverride] of g.items) {
+        for (const [slug, name, desc, feature, liveOverride, variants] of g.items) {
           const card = document.createElement('div');
           card.className = 'project' + (feature ? ' feature' : '');
           card.id = g.id === 'featured' ? 'featured-' + slug : slug;
@@ -1744,12 +1750,34 @@
           repo.href = card.dataset.repo; repo.target = '_blank'; repo.rel = 'noopener';
           repo.textContent = 'GitHub repo ↗';
           open.appendChild(repo);
+          if (variants && variants.length) {
+            const vp = document.createElement('p');
+            vp.className = slug === 'kualoadrive' ? 'mode-toggle' : 'variants';
+            if (slug !== 'kualoadrive') vp.appendChild(document.createTextNode('Also: '));
+            variants.forEach(([label, url], i) => {
+              if (i && slug !== 'kualoadrive') vp.appendChild(document.createTextNode(' · '));
+              const a = document.createElement('a');
+              a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label + ' ↗';
+              vp.appendChild(a);
+            });
+            details.appendChild(vp);
+          }
           card.append(car, h3, more, details, open);
+          if (slug === 'kualoadrive' && variants) { const vp = details.querySelector('.mode-toggle'); if (vp) card.insertBefore(vp, open); }
           grid.appendChild(card);
           bindProject(card);
           if (imgs.children.length > 1) initCarousel(car);
         }
-        host.append(title, grid);
+        if (g.collapsed) {
+          const det2 = document.createElement('details');
+          det2.className = 'experiments';
+          const sum2 = document.createElement('summary');
+          sum2.textContent = 'Show ' + g.items.length + ' small experiments';
+          det2.append(sum2, grid);
+          host.append(title, det2);
+        } else {
+          host.append(title, grid);
+        }
 
         const li = document.createElement('li');
         const det = document.createElement('details');
