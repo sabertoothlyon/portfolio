@@ -197,7 +197,7 @@
     </header>
 
     <div class="intro">
-      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">59</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">60</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
       <div class="links">
         <a href="#cases">Operations &amp; Experience</a>
         <a href="Resume.html">Resume</a>
@@ -697,6 +697,20 @@
       const base = "https://sabertoothlyon.github.io/";
       // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
       const galleries = {
+        "heightmap-sculptor": [
+                [
+                        "images/heightmap-sculptor-2.svg",
+                        "Valley preset with river"
+                ],
+                [
+                        "images/heightmap-sculptor-3.svg",
+                        "Mountains preset"
+                ],
+                [
+                        "images/heightmap-sculptor-4.svg",
+                        "Portrait phone view"
+                ]
+        ],
         "texture-baker": [
                 [
                         "images/texture-baker-2.svg",
@@ -1638,6 +1652,7 @@
           ["panorama","Panorama Tool","Turn a panorama into a sphere or tiny world, or slice it into Instagram carousel sections."],
           ["palette-extractor","Palette Extractor","Pull a palette out of any photo — median-cut + k-means in the browser, harmonies and WCAG contrast pairs, and exports as CSS variables, theme JSON, a Tailwind config, or a PNG strip."],
           ["texture-baker","Texture Baker","Turn any photo into a seamless tileable texture: offset-blend or mirror tiling, Sobel normal map, roughness and AO/cavity maps, lit sphere preview, PNG export up to 2048 \u2014 one HTML file, nothing uploaded."],
+          ["heightmap-sculptor","Heightmap Sculptor","Paint a heightmap with raise, lower, smooth and flatten brushes, generate island, valley and mountain terrain from noise, set the water level in a live 3D preview, and export a true 16-bit PNG heightmap or an OBJ mesh."],
           ["underwater","Underwater Photo Fix","Bring back the reds the ocean took: mask the subject so it warms fully while the water stays blue.",true],
           ["calendar","Round Year Calendar","A circular year calendar with Gregorian, 13-moons, Hawaiian-month, and wheel-of-the-year views."],
           ["compass","The Compass","Points to what its holder desires most instead of magnetic north; erratic when the holder is conflicted. Includes the Not North variant, which always points toward Hawaiʻi.",false,null,[["Not North","https://sabertoothlyon.github.io/notnorth/"],["Not North repo","https://github.com/sabertoothlyon/notnorth"]]],
