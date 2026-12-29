@@ -120,7 +120,8 @@
   .dot { width: 8px; height: 8px; padding: 0; border: 0; background: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; }
   .dot.active { background: white; }
   .modal-content .image-carousel { max-width: 100%; margin-bottom: 1rem; }
-</style>
+    .case img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:1rem;display:block}
+  </style>
 </head>
 <body>
   <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">
@@ -205,6 +206,7 @@
     </div>
     <div class="case-grid">
       <article class="case wide" id="case-trifold">
+        <img loading="lazy" decoding="async" src="images/trifold-gate.jpg" alt="Jurassic Adventure Tour Map brochure">
         <span class="kind">Print design • Guest communication</span>
         <h3>Jurassic Adventure Tour Map</h3>
         <h4>The goal</h4>
@@ -215,6 +217,7 @@
         <a class="go" href="jurassic-unfold.html">Unfold the brochure interactively →</a>
       </article>
       <article class="case" id="case-sop">
+        <img loading="lazy" decoding="async" src="images/case-sop.svg" alt="Tours SOP Library">
         <span class="kind">Operations • Documentation</span>
         <h3>Tours SOP Library</h3>
         <h4>The goal</h4>
@@ -223,6 +226,7 @@
         <p>A standard document template applied across the library, with QR code access so a procedure can be pulled up where the work happens.</p>
       </article>
       <article class="case" id="case-kpi">
+        <img loading="lazy" decoding="async" src="images/case-kpi.svg" alt="Staffing and KPI Framework">
         <span class="kind">Operations • Planning • Reporting</span>
         <h3>Staffing &amp; KPI Framework</h3>
         <h4>The goal</h4>
@@ -231,6 +235,7 @@
         <p>An Excel-based staffing, scheduling, and KPI model, plus a KPI workbook built in response to leadership's December request and set up for monthly and quarterly reporting through 2027.</p>
       </article>
       <article class="case" id="case-coaching">
+        <img loading="lazy" decoding="async" src="images/case-coaching.svg" alt="Guide Performance Matrix">
         <span class="kind">People • Coaching</span>
         <h3>Guide Performance Matrix</h3>
         <h4>The goal</h4>
@@ -239,6 +244,7 @@
         <p>A culture and skill matrix (a nine-box style tool) paired with a standard way to document performance feedback, so each guide hears the same kind of clear, fair conversation.</p>
       </article>
       <article class="case" id="case-bygp">
+        <img loading="lazy" decoding="async" src="images/bygp.jpg" alt="Backyard Grand Prix">
         <span class="kind">Game design • Interactive</span>
         <h3>Backyard Grand Prix</h3>
         <h4>The idea</h4>
@@ -766,7 +772,7 @@
           img.alt = name + ' project preview';
           img.loading = 'lazy';
           img.decoding = 'async';
-          const sources = ['images/' + slug + '.jpg?v=3'];
+          const sources = ['images/' + slug + '.jpg?v=3', 'images/' + slug + '.svg'];
           let tries = 0;
           img.src = sources[0];
           img.onerror = () => {
