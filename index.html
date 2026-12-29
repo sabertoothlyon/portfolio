@@ -197,7 +197,7 @@
     </header>
 
     <div class="intro">
-      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">58</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">59</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
       <div class="links">
         <a href="#cases">Operations &amp; Experience</a>
         <a href="Resume.html">Resume</a>
@@ -697,6 +697,16 @@
       const base = "https://sabertoothlyon.github.io/";
       // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
       const galleries = {
+        "texture-baker": [
+                [
+                        "images/texture-baker-2.svg",
+                        "Portrait view"
+                ],
+                [
+                        "images/texture-baker-3.svg",
+                        "Normal map tile view and export"
+                ]
+        ],
         "horseboard": [
                 [
                         "images/horseboard-2.svg",
@@ -1621,12 +1631,13 @@
           ["d20","Torchlight Council","A dice-driven fantasy party adventure; escape together or face a total party wipe."],
         ]},
         { id: "tools", name: "Tools & Utilities", blurb: "Everyday tools: tuning, data tracking, photos, and clocks.", items: [
-          ["launcher","Launcher","Every repo in one place: 136 repositories grouped with live-site and repo links, search, and Mine/Forks/Live filters — the full index behind this portfolio."],
+          ["launcher","Launcher","Every repo in one place: 137 repositories grouped with live-site and repo links, search, and Mine/Forks/Live filters — the full index behind this portfolio."],
           ["murdr","M.U.R.D.R.","A Jarvis-style vessel ops interface fronted by a ruthless protocol droid: voice commands, live Kāneʻohe weather, timers, and relentless meatbag mockery."],
           ["tuner","Ukulele & Guitar Tuner","A lightweight tuner that listens through your phone microphone, with alternate tunings and reference tones."],
           ["straight-talk-hotspot","Straight Talk Hotspot Data","A glanceable hotspot data gauge: paste the balance text, see burn rate, daily budget, and projected run-out, refill in one tap."],
           ["panorama","Panorama Tool","Turn a panorama into a sphere or tiny world, or slice it into Instagram carousel sections."],
           ["palette-extractor","Palette Extractor","Pull a palette out of any photo — median-cut + k-means in the browser, harmonies and WCAG contrast pairs, and exports as CSS variables, theme JSON, a Tailwind config, or a PNG strip."],
+          ["texture-baker","Texture Baker","Turn any photo into a seamless tileable texture: offset-blend or mirror tiling, Sobel normal map, roughness and AO/cavity maps, lit sphere preview, PNG export up to 2048 \u2014 one HTML file, nothing uploaded."],
           ["underwater","Underwater Photo Fix","Bring back the reds the ocean took: mask the subject so it warms fully while the water stays blue.",true],
           ["calendar","Round Year Calendar","A circular year calendar with Gregorian, 13-moons, Hawaiian-month, and wheel-of-the-year views."],
           ["compass","The Compass","Points to what its holder desires most instead of magnetic north; erratic when the holder is conflicted. Includes the Not North variant, which always points toward Hawaiʻi.",false,null,[["Not North","https://sabertoothlyon.github.io/notnorth/"],["Not North repo","https://github.com/sabertoothlyon/notnorth"]]],
