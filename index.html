@@ -697,6 +697,9 @@
       const base = "https://sabertoothlyon.github.io/";
       // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
       const galleries = {
+        "download-manager": [
+                ["images/download-manager-2.svg", "Portrait phone view — queue, pause/resume, history"]
+        ],
         "guide-performance-matrix": [
                 ["images/guide-performance-matrix-2.svg", "Portrait phone view — Skill x Trust grid"],
                 ["images/guide-performance-matrix-3.svg", "Quadrant detail — drag guides to plot them"]
@@ -1703,7 +1706,7 @@
           ["d20","Torchlight Council","A dice-driven fantasy party adventure; escape together or face a total party wipe."],
         ]},
         { id: "tools", name: "Tools & Utilities", blurb: "Everyday tools: tuning, data tracking, photos, and clocks.", items: [
-          ["launcher","Launcher","Every repo in one place: 169 repositories grouped with live-site and repo links, search, and Mine/Forks/Live filters — the full index behind this portfolio."],
+          ["launcher","Launcher","Every repo in one place: 172 repositories grouped with live-site and repo links, search, and Mine/Forks/Live filters — the full index behind this portfolio."],
           ["creator-tools","Creator Tools","One hub for the art pipeline, SiOV-styled: 360 Tour Builder, Skybox Maker, Sprite Sheet Studio, Book Cover Studio, Audio Loop Maker, Glyph Atlas, Normal Map Painter, Texture Baker, Heightmap Sculptor, Palette Extractor, Underwater Photo Fix, Panorama Tool and scene references — search and filter, with what goes in and what comes out of each."],
           ["tour-builder-360","360 Tour Builder","Build a linked 360° panorama tour in the browser: multiple scenes, tap-to-place link and info hotspots, a generated sample tour that works instantly, and export as one standalone tour HTML file or a JSON config — SiOV-themed, compact portrait HUD."],
           ["guide-performance-matrix","Guide Performance Matrix","Plot guides on a Skill x Trust grid (Sinek / Preston Lee / Will Guidara): drag dots or use sliders, quadrant coaching actions, one unreasonable-hospitality note per guide, a scripted 5-Minute Manager check-in timer, and print/JSON/CSV export — SiOV-themed, data stays in your browser."],
@@ -1715,6 +1718,7 @@
           ["sphere-capture","Sphere Capture","Guided full-sphere capture: 26 phone photos (3 rows x 8 plus zenith and nadir) stitched on-device into an equirectangular 360x180 environment, with inside-out 3D preview and a Three.js background/environment snippet."],
           ["palette-extractor","Palette Extractor","Pull a palette out of any photo — median-cut + k-means in the browser, harmonies and WCAG contrast pairs, and exports as CSS variables, theme JSON, a Tailwind config, or a PNG strip."],
           ["texture-baker","Texture Baker","Turn any photo into a seamless tileable texture: offset-blend or mirror tiling, Sobel normal map, roughness and AO/cavity maps, lit sphere preview, PNG export up to 2048 \u2014 one HTML file, nothing uploaded."],
+          ["download-manager","Download Manager","Paste links and download everything: a Prism-style queue in the browser with live progress, speed and ETA, pause/resume, batch downloads, file-type badges and history — SiOV-themed, one HTML file. Servers that block cross-site fetching (CORS) get an honest browser/curl handoff instead."],
           ["audio-loop-maker","Audio Loop Maker","Load audio or generate an ambient pad, rain, ocean swell, or pure tone, drag the loop points on the waveform, crossfade the seam, preview the seamless loop, and export a WAV — SiOV-themed, one HTML file, nothing uploaded."],
           ["glyph-atlas","Font / Glyph Atlas","Bake a signed-distance-field glyph atlas for WebGL text: font and charset presets (ASCII, Hawaiian \u02bbokina and kahak\u014d, symbols, custom), PNG atlas plus JSON metrics, and a preview rendered by thresholding the SDF."],
           ["normal-map-painter","Normal Map Painter","Paint height bumps over a photo with raise, lower, smooth, and flatten brushes, light them on a sphere or plane preview with a draggable light, and export a Sobel normal map PNG — the hand-painted companion to Texture Baker."],
