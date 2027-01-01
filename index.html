@@ -197,7 +197,7 @@
     </header>
 
     <div class="intro">
-      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">86</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
+      <p>I design guest experiences, working systems, and stories. By day I'm an Assistant Manager of Operations in the Tours Department at Kualoa Ranch on Oʻahu. I also illustrate children's books and build small interactive projects — <span id="project-count">89</span> of them are collected under Interactive Projects below. This page shows how those pieces fit together.</p>
       <div class="links">
         <a href="#cases">Operations &amp; Experience</a>
         <a href="Resume.html">Resume</a>
@@ -697,6 +697,9 @@
       const base = "https://sabertoothlyon.github.io/";
       // Close-up/detail galleries: extra carousel images per project (cloned into the modal).
       const galleries = {
+        "windward-oahu-flora-textured": [["images/windward-oahu-flora-textured.jpg","Textured Final step — bark, leaf veins, terrain"],["images/windward-oahu-flora-textured-phone.jpg","Phone view, textured"]],
+        "aquarium-textured": [["images/aquarium-textured.jpg","Paleo Seas Textured — scaled creatures, coral, caustics"],["images/aquarium-textured-phone.jpg","Phone view, textured"]],
+        "secret-island-castaway-textured": [["images/secret-island-castaway-textured.jpg","Castaway Textured — sand, wood, palm bark, sailcloth"],["images/secret-island-castaway-textured-phone.jpg","Phone view, textured, open UI"]],
         "download-manager": [
                 ["images/download-manager-2.svg", "Portrait phone view — queue, pause/resume, history"]
         ],
@@ -1766,6 +1769,7 @@
           ["kualoa_field_guide","Kualoa Field Guide","An interactive field guide and map of Kualoa Ranch zones: Kaʻaʻawa, Kualoa, and Hakipuʻu."],
           ["wallpaperkualoa","Kualoa Ranch Live Wallpaper","An interactive Kualoa Ranch field-guide system with 16 indexed locations across three zones."],
           ["windward-oahu-flora","Windward Oʻahu Flora & Fauna","A 3D showcase of windward Oʻahu plants and animals in two modes: flat low-poly, and a realism pass with branch-grown trees, bark and moss, sky light, and mist. Hover any species to inspect it.",false,null,[["Realism mode","https://sabertoothlyon.github.io/windward-oahu-flora-test/"],["Realism repo","https://github.com/sabertoothlyon/windward-oahu-flora-test"]]],
+          ["windward-oahu-flora-textured","Windward O\u02bbahu Flora — Textured","Second textured edition, original untouched: procedural bark fissures, leaf veins, grass-and-litter terrain and basalt boulders from Materials step through Final; Flat step stays clean. Same 22 specimens and 18 animals."],
           ["pilina","Pin to Oʻahu","Tap anywhere on the world map to place a pin and see its country and the way to Oʻahu."],
           ["PilinaKualoa","Pilina Kualoa","Pin to Oʻahu rebuilt as a crisp SVG Spilhaus ocean map: typed ocean and country labels, four color themes, tap anywhere for its country and the way to Kualoa."],
           ["olelo","Word Trail","A language-learning trail for ʻōlelo Hawaiʻi and Icelandic, with units, streaks, and XP."],
@@ -1782,6 +1786,7 @@
           ["rigged-models","Rigged Models Library","79 models, all rigged with animation clips, decimated for phone (~24k tris each) with viewer and manifest to pull from: Grab3D animals/characters, 17 dinosaurs (9 Mint Idle/Walk/Run/Roar + auto-rigged realistic T. rex etc. with boar-standard idle/walk/run/sniff), Hawaiian ocean animals, and pirate ships/props with functional rigs. Copy a pull URL and load any GLB straight into another project. Plus a rigged showcase gallery: 42 procedural/armature/instanced model cards (prehistoric, flora wildlife, Paleo Seas, Blender raptor GLB viewer, Kualoa herds) with rig types and 15-term animation checklists.",true,null,[["Rigged showcase","https://sabertoothlyon.github.io/rigged-models/showcase.html"]]],
           ["parkbreach","Chaos Park","Build and run a dinosaur park — fences, power, guards, ratings — and survive the breach."],
           ["secret-island-castaway","Secret Island Castaway","First-person low-poly survival on Secret Island, Kualoa: wash up, gather coconuts, spear boids fish in the shallows, collect driftwood and seep water, build a shelter and fire, then light a signal fire (or fire the pirate cannon) and get rescued — plus a pirate wreck with treasure map, skeleton clue, gunpowder barrels, rum and a parrot companion.",true],
+          ["secret-island-castaway-textured","Secret Island Castaway — Textured","Second textured edition, original untouched: same survival and pirate wreck, with 11 procedural canvas textures — sand ripples, grass, wood planks, palm bark, fronds, thatch, rock, sailcloth and water — generated in code, no image files."],
           ["oahu","Oʻahu Moped Ride","A stylized low-poly Oʻahu to free-roam by moped, with traffic, weather, deliveries, and 16 landmark postcards."],
           ["bygp","Backyard Grand Prix","Build a vehicle from cardboard, LEGO, or marker pen, photograph it, and race split-screen with up to four controllers."],
           ["scrap","Scrap Canyon","A buggy racer: three laps, five scavengers, and nitro refilled by near misses and drifts."],
@@ -1845,6 +1850,7 @@
           ["beast-library","The Beast's Library","A Beauty-and-the-Beast two-story library holding all 1,817 books from my bookmarks — rolling ladder, balcony, candlelight. Pull any book off the shelf and read its back cover."],
           ["starlight-night-owl","Starlight Night Owl","Starlight + Night Owl combined: one walkable 3D rental store with 4,417 titles — 3,713 movies, 630 TV, 60 vinyl albums and 14 games. Pull cases, flip them over, stack your rentals."],
           ["aquarium","Paleo Seas","A procedural prehistoric sea in bright Hawaiʻi blue: stand at a large aquarium window or drive a yellow research sub past Paleozoic-to-Cretaceous animals, with a wildlife-density toggle. Sister tank: Aquarium Mint.",false,null,[["Sister tank: Aquarium Mint","https://sabertoothlyon.github.io/aquarium-mint/"]]],
+          ["aquarium-textured","Paleo Seas — Textured","Second textured edition, original untouched: procedural scale, coral-polyp, kelp, rock, seabed and caustic textures painted in code over the same prehistoric roster, boids and submarine."],
           ["aquarium-mint","Aquarium Mint","A Hawaiʻi-blue aquarium with real Mint 3D animals that actually swim — a rigged, animated megalodon hero plus sharks, whale, dolphins, manta, honu and reef fish, with banking turns and shader swim-bend. Stand at the glass window or drive the yellow sub. Sister tank: Paleo Seas.",false,null,[["Sister tank: Paleo Seas","https://sabertoothlyon.github.io/aquarium/"]]],
           ["lowpoly-prehistoric","Prehistoric Showcase","Eight prehistoric animals in two render modes — flat low-poly and a realistic pass with anatomical forms, procedural scale skin, a feathered Velociraptor, and idle life. Hover to identify, click to zoom in.",false,null,[["Realistic mode","https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/"],["Realistic repo","https://github.com/sabertoothlyon/lowpoly-prehistoric-realistic"],["Rigged showcase","https://sabertoothlyon.github.io/dinosaur-game-mint/showcase.html"]]],
           ["wild-boar-test","Wild Boar — Rigged Test Asset","Rigged wild boar test asset — character loading screen, auto wander (idle/sniff/walk/run), third-person takeover control, 5 animation clips (idle/walk/run/sniff/death), 300k tris."],
